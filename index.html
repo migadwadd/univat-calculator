@@ -349,27 +349,43 @@ function calculate(){
  }
  document.body.classList.remove('high-loss-mode');
  $('high-loss-advice').hidden=true;
- let dayHours=0,nightHours=0,cycleText='';
- if(insulation==='medium'){dayHours=meter==='two'?9.75:19.2;nightHours=meter==='two'?9.75:0;cycleText='60 минут ажиллаж, 15 минут амарна.'}
- if(insulation==='low'){dayHours=meter==='two'?6:12;nightHours=meter==='two'?6:0;cycleText='60 минут ажиллаж, 60 минут амарна.'}
+ const isLowLoss=insulation==='low';
+ const workMinutes=60,restMinutes=isLowLoss?60:15;
+ const dutyRatio=workMinutes/(workMinutes+restMinutes);
+ const cycleText=isLowLoss?'60 минут ажиллаж, 60 минут амарна (50% ажиллах горим).':'60 минут ажиллаж, 15 минут амарна (80% ажиллах горим).';
+ // Захиалгын сайттай ижил горим: бага алдагдал 50%, дунд алдагдал 80%.
+ const dayHours=meter==='two'?12*dutyRatio:24*dutyRatio;
+ const nightHours=meter==='two'?12*dutyRatio:0;
  const dayKwh=totalPower*dayHours*30,nightKwh=totalPower*nightHours*30,totalKwh=dayKwh+nightKwh;
- let dayCost=0,nightCost=0;
- if(meter==='two'){dayCost=dayKwh*210;nightCost=Math.max(0,nightKwh-1500)*100}
- else{dayCost=totalKwh*250}
- const monthly=dayCost+nightCost;monthlyEl.textContent=money(monthly);
+ // Захиалгын сайттай ижил тариф: өдөр 278₮, шөнө 168₮; 2 тарифт тоолуурын шөнийн хэрэглээ 100% хөнгөлөлттэй.
+ const dayRate=278,nightRate=168,nightDiscount=meter==='two'?1:0;
+ const dayCost=dayKwh*dayRate;
+ const nightGross=nightKwh*(meter==='two'?nightRate:dayRate);
+ const nightCost=nightGross*(1-nightDiscount);
+ const subtotal=dayCost+nightCost;
+ const vat=subtotal*0.10;
+ const monthly=subtotal+vat;
+ monthlyEl.textContent=money(monthly);
  let breakdown='';
  if(meter==='two'){
-  breakdown=`<p><strong>Өдрийн хэрэглээ (09:00–21:00):</strong> ${fmt(dayKwh)} кВт.ц × 210₮ = ${money(dayCost)}</p><p><strong>Шөнийн хэрэглээ (21:00–09:00):</strong> ${fmt(nightKwh)} кВт.ц</p><p><strong>Шөнийн хөнгөлөлт:</strong> сарын эхний 1,500 кВт.ц — 0₮; давсан ${fmt(Math.max(0,nightKwh-1500))} кВт.ц × 100₮ = ${money(nightCost)}</p>`;
+  breakdown=`<p><strong>Өдрийн хэрэглээ (09:00–21:00):</strong> ${fmt(dayKwh)} кВт.ц × 278₮ = ${money(dayCost)}</p><p><strong>Шөнийн хэрэглээ (21:00–09:00):</strong> ${fmt(nightKwh)} кВт.ц × 168₮ = ${money(nightGross)}</p><p><strong>Шөнийн хөнгөлөлт:</strong> 100% = −${money(nightGross)}</p><p><strong>Шөнийн төлбөр:</strong> 0₮</p>`;
  }else{
-  breakdown=`<p><strong>24 цагийн хэрэглээ:</strong> ${fmt(totalKwh)} кВт.ц × 250₮ = ${money(dayCost)}</p>`;
+  breakdown=`<p><strong>24 цагийн хэрэглээ:</strong> ${fmt(totalKwh)} кВт.ц × 278₮ = ${money(subtotal)}</p>`;
  }
  summary.hidden=true;
- summary.innerHTML=`<h3>⚡ Цахилгаан зарцуулалтын тооцоолол · 30 хоног</h3>
-<div class="usage-cycle"><strong>Халаагуурын ажиллах, амрах хуваарь</strong><p><b class="cycle-on">⏱ ${cycleText.split(' ажиллаж')[0].replace('60 минут','60 минут')}${cycleText.startsWith('60 минут')?' ажиллана':''}</b> <span class="cycle-arrow">→</span> <b class="cycle-off">${cycleText.includes('15 минут')?'15 минут амарна':'60 минут амарна'}</b></p><small>Энэ хуваарийг сонгосон горимын дагуу өдөр бүр давтан ажиллуулна.</small></div>
-<p><strong>Өдөрт халаагуурын ажиллах нийт хугацаа:</strong> ${fmt(dayHours+nightHours)} цаг</p>
-<div class="usage-breakdown"><strong>Цахилгааны хэрэглээний задаргаа</strong>${breakdown}</div>
-<div class="usage-total"><p><strong>Сарын нийт цахилгаан хэрэглээ:</strong> ${fmt(totalKwh)} кВт.ц</p><p><strong>Сарын тооцоолсон төлбөр:</strong> <b>${money(monthly)}</b></p></div>
-<small>Тооцооллыг сонгосон халаагуурын нийт чадал, өдөр тутмын ажиллах/амрах хуваарь болон 30 хоногийн хугацаанд үндэслэн гаргав. Бодит хэрэглээ нь сууцны дулаан алдагдал болон ашиглалтаас хамаарч өөрчлөгдөнө.</small>`;
+ summary.innerHTML=`<h3>⚡ Цахилгаан зарцуулалт · 30 хоног</h3>
+<div class="usage-cycle"><strong>Ажиллах хуваарь</strong><p><b>${cycleText}</b></p></div>
+<p><strong>Өдрийн 12 цагийн цонх:</strong> ${fmt(12*dutyRatio)} цаг ажиллана · ${fmt(totalPower*12*dutyRatio)} кВт.ц/өдөр</p>
+<p><strong>Шөнийн 12 цагийн цонх:</strong> ${meter==='two'?fmt(12*dutyRatio)+' цаг ажиллана · '+fmt(totalPower*12*dutyRatio)+' кВт.ц/өдөр':'нэг тарифт тоолуурт тусад нь хуваахгүй'}</p>
+<div class="usage-breakdown"><strong>Сарын хэрэглээ ба төлбөр</strong>
+<p><strong>Өдрийн сарын хэрэглээ:</strong> ${fmt(dayKwh)} кВт.ц</p>
+${meter==='two'?'<p><strong>Шөнийн сарын хэрэглээ:</strong> '+fmt(nightKwh)+' кВт.ц</p>':''}
+${breakdown}
+<p><strong>Төлбөр (НӨАТ-гүй):</strong> ${money(subtotal)}</p>
+<p><strong>НӨАТ (10%):</strong> ${money(vat)}</p>
+</div>
+<div class="usage-total"><p><strong>Сарын нийт хэрэглээ:</strong> ${fmt(totalKwh)} кВт.ц</p><p><strong>Сарын цахилгааны төлбөр:</strong> <b>${money(monthly)}</b></p><small>Сарын суурь төлбөр тусдаа тооцогдоно.</small></div>
+<small>Тооцооны нөхцөл: ${fmt(totalPower)} кВт нийт чадал, ${cycleText} 220В, ${meter==='two'?'2 тарифт тоолуур':'1 тарифт тоолуур'}, 30 хоног. 2 тарифт тоолуурын шөнийн 21:00–09:00 хэрэглээнд 100% хөнгөлөлт тооцов. Өдрийн тариф 278₮/кВт.ц, шөнийн тариф 168₮/кВт.ц. НӨАТ 10%; суурь төлбөр ороогүй.</small>`;
 }
 $('add').onclick=()=>addRoom();$('calc').onclick=calculate;$('ceiling').addEventListener('input',()=>{if(Number($('ceiling').value)>2.6)$('ceiling').value=2.6;calculate()});document.querySelectorAll('.room-area').forEach(x=>x.addEventListener('input',calculate));
 document.querySelectorAll('input[name="meter"]').forEach(x=>x.addEventListener('change',()=>{
