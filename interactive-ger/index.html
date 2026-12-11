@@ -16,17 +16,20 @@ main{max-width:900px;margin:auto;padding:16px}
 .intro{font-size:14px;line-height:1.55;margin:0 0 12px}
 .scene{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#ddd;box-shadow:0 5px 24px #0002}
 .scene img{display:block;width:100%;height:auto}
-.hotspot{position:absolute;border:2px solid #fff;background:#0875c955;border-radius:12px;box-shadow:0 0 0 3px #0875c933;cursor:pointer;touch-action:manipulation}
-.hotspot:after{content:"";position:absolute;inset:-12px}
+.hotspot{position:absolute;border:2px solid #fff;background:#0875c91c;border-radius:13px;box-shadow:0 0 0 3px #0875c933;cursor:pointer;touch-action:manipulation;padding:0}
+.hotspot:after{content:"";position:absolute;inset:-9px}
 .hotspot:focus-visible{outline:4px solid #ffce57;outline-offset:3px}
-.breaker{left:44%;top:27%;width:14%;height:9%}
-.timer{left:44%;top:65%;width:15%;height:10%}
+.breaker{left:43.5%;top:11.2%;width:22%;height:11.5%}
+.timer{left:42.5%;top:57.2%;width:19%;height:9.5%}
 .hint{font-size:12px;color:#5b6159;text-align:center;margin:10px 0 0}
 .modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:flex-end;justify-content:center;padding:12px}
 .modal.open{display:flex}
-.panel{width:min(100%,560px);max-height:82dvh;overflow:auto;background:white;border-radius:20px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 10px 50px #0005}
+.panel{width:min(100%,560px);max-height:84dvh;overflow:auto;background:white;border-radius:20px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 10px 50px #0005}
 .panel h2{margin:0 36px 12px 0;color:var(--green);font-size:21px}
-.panel p,.panel li{font-size:15px;line-height:1.6}
+.panel h3{font-size:16px;margin:17px 0 6px;color:var(--green)}
+.panel p,.panel li{font-size:14px;line-height:1.6}
+.panel ul,.panel ol{padding-left:22px}
+.notice{background:#fff5df;border-left:4px solid #d59b27;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5}
 .close{float:right;border:0;background:#edf1ed;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:#6b7069;padding:20px}
 @media(min-width:700px){main{padding:24px}.modal{align-items:center}.scene img{max-height:78vh;object-fit:contain;background:#e7e3d8}}
@@ -35,22 +38,40 @@ footer{text-align:center;font-size:12px;color:#6b7069;padding:20px}
 <body>
 <header><strong>ЮНИВАТ</strong><span>Гэрийн халаалтын төхөөрөмжийн танилцуулга</span></header>
 <main>
-<p class="intro">Зураг дээрх төхөөрөмжийг дарж зориулалт болон ашиглах заавартай танилцана уу.</p>
-<div class="scene" aria-label="Монгол гэрийн дотор орчин, цахилгааны төхөөрөмжүүд">
+<p class="intro">Зураг дээр улаанаар дугуйлсан төхөөрөмжүүд дээр дарж зориулалт, холболтын ерөнхий зарчим болон ашиглах заавартай танилцана уу.</p>
+<div class="scene" aria-label="Монгол гэрийн дотор орчин, гол баганад байрлах автомат таслуур болон цагийн тохируулагч">
 <img src="0f5231c9-08b0-443b-acf1-6d088f9b0f24.png" alt="Монгол гэрийн тооно, унь болон гол баганад байрлах автомат таслуур, цагийн тохируулагч">
-<button class="hotspot breaker" aria-label="Автомат таслуурын мэдээлэл" data-panel="breaker"></button>
-<button class="hotspot timer" aria-label="Цагийн тохируулагчийн мэдээлэл" data-panel="timer"></button>
+<button class="hotspot breaker" aria-label="Автомат таслуурын дэлгэрэнгүй заавар" data-panel="breaker"></button>
+<button class="hotspot timer" aria-label="Цагийн тохируулагчийн дэлгэрэнгүй заавар" data-panel="timer"></button>
 </div>
-<p class="hint">Төхөөрөмж дээр дарж мэдээлэл нээнэ үү.</p>
+<p class="hint">Автомат таслуур эсвэл цагийн тохируулагч дээр дарна уу.</p>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
 <section class="panel"><button class="close" aria-label="Хаах">×</button><h2 id="title"></h2><div id="body"></div></section>
 </div>
-<footer>ЮНИВАТ · Цахилгаан төхөөрөмжтэй ажиллахдаа аюулгүй ажиллагааг мөрдөнө үү.</footer>
+<footer>ЮНИВАТ · Цахилгаан холболт, засварыг мэргэжлийн цахилгаанчнаар хийлгэнэ үү.</footer>
 <script>
 const data={
-breaker:{title:"Автомат таслуур",html:"<p>Автомат таслуур нь цахилгаан хэлхээг хэт ачаалал болон богино холболтын үед салгаж хамгаалах зориулалттай.</p><ul><li>Асаах, унтраахын өмнө төхөөрөмжийн зааврыг шалгана.</li><li>Таслуур давтан салж байвал дахин дахин залгахгүй.</li><li>Халалт, түлэгдсэн үнэр, оч илэрвэл тэжээлийг аюулгүйгээр салгаж мэргэжлийн цахилгаанчинд хандана.</li><li>Самбарын тагийг нээж, доторх холболтод өөрөө хүрэхгүй.</li></ul>"},
-timer:{title:"Цагийн тохируулагч (таймер)",html:"<p>Цагийн тохируулагч нь халаагуурын тэжээлийг урьдчилан тохируулсан хуваарийн дагуу асааж, унтраахад ашиглагдана.</p><ul><li>Одоогийн цагийг төхөөрөмжийн зааврын дагуу тохируулна.</li><li>Ажиллах болон амрах интервалыг хүссэн хуваариар тохируулна.</li><li>Тохируулга хийсний дараа дараагийн асаалт, унтралтын хугацааг шалгана.</li></ul><p><strong>Тайлбар:</strong> Таймерын загвар баталгаажаагүй тул яг товчлуурын дарааллыг одоогоор заагаагүй.</p>"}
+breaker:{title:"Автомат таслуур — холболт ба ашиглалт",html:`
+<h3>Үндсэн зориулалт</h3>
+<p>Автомат таслуур нь хэлхээг хэт ачаалал болон богино холболтын үед салгаж, цахилгааны шугамыг хамгаалах зориулалттай. Зурагт хэд хэдэн хөшүүрэгтэй автомат таслуур харагдаж байна.</p>
+<h3>Холболтын ерөнхий зарчим</h3>
+<p>ЮНИВАТ халаалтын системийн цахилгаан тэжээлийг зориулалтын хамгаалалттай хэлхээгээр тэжээнэ. Төслийн схемээс хамааран ерөнхий дараалал нь:</p>
+<p><strong>Цахилгаан тэжээл → автомат таслуур → цагийн тохируулагч → ЮНИВАТ халаагуур</strong></p>
+<p>Энэ нь зөвхөн системийн ерөнхий дараалал бөгөөд клеммийн дугаар, фаз/тэгийн утасны холболтын схем биш.</p>
+<h3>Ашиглах заавар</h3>
+<ol><li>Асаахаас өмнө самбар, утас, төхөөрөмжид гэмтэл, түлэгдсэн үнэр, хэвийн бус халалт байгаа эсэхийг гаднаас нь шалгана.</li><li>Хэвийн үед тухайн хэлхээний таслуурыг зөвхөн заасан зориулалтын дагуу асааж, унтраана.</li><li>Таслуур өөрөө салсан бол шалтгааныг тогтоолгүй дахин дахин залгахгүй.</li><li>Оч үсрэх, дуу гарах, утаа эсвэл халалт илэрвэл аюулгүй зайнаас тэжээлийг салгаж, цахилгаанчин дуудна.</li></ol>
+<div class="notice"><strong>Анхааруулга:</strong> Самбарын тагийг нээх, утас холбох, автомат таслуурын ампер болон кабелийн огтлол сонгох ажлыг зөвхөн мэргэжлийн цахилгаанчин хийнэ. Халаагуурын чадал, шугамын даац, газардуулга, хамгаалалтын төхөөрөмжийн үзүүлэлтийг хамтад нь тооцох шаардлагатай.</div>`},
+timer:{title:"Цагийн тохируулагч — холболт ба ашиглалт",html:`
+<h3>Үндсэн зориулалт</h3>
+<p>Цагийн тохируулагч (механик таймер) нь урьдчилан тохируулсан цагийн хуваарийн дагуу халаагуурын тэжээлийг асааж, унтраахад ашиглагдана. Ингэснээр халаалтын ажиллах цагийг төлөвлөх боломжтой.</p>
+<h3>Холболтын ерөнхий зарчим</h3>
+<p>Таймерыг автомат таслуурын дараах хамгаалагдсан хэлхээнд, халаагуурын ачаалал болон таймерын зөвшөөрөгдөх гүйдэлд тохируулан холбоно. Клеммийн байрлал, утасны схем нь загвар бүрд өөр тул зурагнаас таамаглан холбож болохгүй.</p>
+<h3>Цаг тохируулах ерөнхий дараалал</h3>
+<ol><li>Таймерын нүүрэн дээрх загвар, үйлдвэрлэгчийн тэмдэглэгээ болон эргэлтийн сумыг шалгана.</li><li>Цагийн хүрдийг заасан чиглэлд эргүүлж одоогийн цагийг тэмдэглэгээтэй тааруулна.</li><li>Асаах/унтраах интервалыг хүрдний хуваарь эсвэл жижиг сегментээр тохируулдаг эсэхийг тухайн загварын заавраас баталгаажуулна.</li><li>Гараар асаах/автомат горимын сонголт байвал хүссэн горимд тавина.</li><li>Тохируулсны дараа эхний асаалт, унтралтын мөчлөг зөв ажиллаж байгааг гаднаас нь ажиглана.</li></ol>
+<div class="notice"><strong>Загварын тухай:</strong> Зурагт механик цагийн тохируулагч харагдаж байгаа боловч үйлдвэрлэгч, загвар болон сегментийн ON/OFF байрлал тодорхой уншигдахгүй байна. Иймээс яг аль товч/сегментийг аль зүгт шилжүүлэхийг энд таамаглан заагаагүй. Загварын шошго эсвэл урд талын ойрын зургийг өгвөл яг тохируулах алхмыг нэмж болно.</div>
+<h3>Аюулгүй ажиллагаа</h3>
+<ul><li>Таймерын хайрцгийг нээж, клемм болон утсанд хүрэхгүй.</li><li>Халаагуурын нийт ачаалал таймерын нэрлэсэн чадал/гүйдлээс хэтрэх ёсгүй.</li><li>Холболт, хамгаалалт болон анхны туршилтыг мэргэжлийн цахилгаанчин хийж шалгана.</li></ul>`}
 };
 const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
 document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
