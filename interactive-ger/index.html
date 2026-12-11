@@ -14,8 +14,12 @@ header strong{display:block;font-size:20px;letter-spacing:.04em}
 header span{font-size:13px;opacity:.9}
 main{max-width:900px;margin:auto;padding:16px}
 .intro{font-size:14px;line-height:1.55;margin:0 0 12px}
-.scene{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#ddd;box-shadow:0 5px 24px #0002}
-.scene img{display:block;width:100%;height:auto}
+.motion-row{display:flex;justify-content:center;margin:0 0 12px}
+.motion-btn{border:0;border-radius:999px;background:#174b38;color:white;padding:11px 17px;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.motion-note{font-size:12px;color:#666;text-align:center;margin:0 0 10px}
+.scene{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#ddd;box-shadow:0 5px 24px #0002;perspective:900px;touch-action:pan-y}
+.scene-inner{position:relative;width:100%;transform:translate3d(0,0,0) scale(1.035);transform-origin:center;transition:transform .12s ease-out;will-change:transform}
+.scene img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .hotspot{position:absolute;border:2px solid #fff;background:#0875c91c;border-radius:13px;box-shadow:0 0 0 3px #0875c933;cursor:pointer;touch-action:manipulation;padding:0}
 .hotspot:after{content:"";position:absolute;inset:-9px}
 .hotspot:focus-visible{outline:4px solid #ffce57;outline-offset:3px}
@@ -33,17 +37,21 @@ main{max-width:900px;margin:auto;padding:16px}
 .close{float:right;border:0;background:#edf1ed;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:#6b7069;padding:20px}
 @media(min-width:700px){main{padding:24px}.modal{align-items:center}.scene img{max-height:78vh;object-fit:contain;background:#e7e3d8}}
+@media(prefers-reduced-motion:reduce){.scene-inner{transition:none}}
 </style>
 </head>
 <body>
 <header><strong>ЮНИВАТ</strong><span>Гэрийн халаалтын төхөөрөмжийн танилцуулга</span></header>
 <main>
 <p class="intro">Зураг дээр улаанаар дугуйлсан төхөөрөмжүүд дээр дарж зориулалт, холболтын ерөнхий зарчим болон ашиглах заавартай танилцана уу.</p>
+<div class="motion-row"><button class="motion-btn" id="motionBtn">Утасны хөдөлгөөнөөр харах</button></div>
+<p class="motion-note" id="motionNote">Товчийг нэг удаа дарж хөдөлгөөн мэдрэгчийг зөвшөөрнө үү. Зураг утас хазайхад зөөлөн дагаж шилжинэ.</p>
 <div class="scene" aria-label="Монгол гэрийн дотор орчин, гол баганад байрлах автомат таслуур болон цагийн тохируулагч">
+<div class="scene-inner" id="sceneInner">
 <img src="0f5231c9-08b0-443b-acf1-6d088f9b0f24.png" alt="Монгол гэрийн тооно, унь болон гол баганад байрлах автомат таслуур, цагийн тохируулагч">
 <button class="hotspot breaker" aria-label="Автомат таслуурын дэлгэрэнгүй заавар" data-panel="breaker"></button>
 <button class="hotspot timer" aria-label="Цагийн тохируулагчийн дэлгэрэнгүй заавар" data-panel="timer"></button>
-</div>
+</div></div>
 <p class="hint">Автомат таслуур эсвэл цагийн тохируулагч дээр дарна уу.</p>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
@@ -53,25 +61,16 @@ footer{text-align:center;font-size:12px;color:#6b7069;padding:20px}
 <script>
 const data={
 breaker:{title:"Автомат таслуур — холболт ба ашиглалт",html:`
-<h3>Үндсэн зориулалт</h3>
-<p>Автомат таслуур нь хэлхээг хэт ачаалал болон богино холболтын үед салгаж, цахилгааны шугамыг хамгаалах зориулалттай. Зурагт хэд хэдэн хөшүүрэгтэй автомат таслуур харагдаж байна.</p>
-<h3>Холболтын ерөнхий зарчим</h3>
-<p>ЮНИВАТ халаалтын системийн цахилгаан тэжээлийг зориулалтын хамгаалалттай хэлхээгээр тэжээнэ. Төслийн схемээс хамааран ерөнхий дараалал нь:</p>
-<p><strong>Цахилгаан тэжээл → автомат таслуур → цагийн тохируулагч → ЮНИВАТ халаагуур</strong></p>
-<p>Энэ нь зөвхөн системийн ерөнхий дараалал бөгөөд клеммийн дугаар, фаз/тэгийн утасны холболтын схем биш.</p>
-<h3>Ашиглах заавар</h3>
-<ol><li>Асаахаас өмнө самбар, утас, төхөөрөмжид гэмтэл, түлэгдсэн үнэр, хэвийн бус халалт байгаа эсэхийг гаднаас нь шалгана.</li><li>Хэвийн үед тухайн хэлхээний таслуурыг зөвхөн заасан зориулалтын дагуу асааж, унтраана.</li><li>Таслуур өөрөө салсан бол шалтгааныг тогтоолгүй дахин дахин залгахгүй.</li><li>Оч үсрэх, дуу гарах, утаа эсвэл халалт илэрвэл аюулгүй зайнаас тэжээлийг салгаж, цахилгаанчин дуудна.</li></ol>
-<div class="notice"><strong>Анхааруулга:</strong> Самбарын тагийг нээх, утас холбох, автомат таслуурын ампер болон кабелийн огтлол сонгох ажлыг зөвхөн мэргэжлийн цахилгаанчин хийнэ. Халаагуурын чадал, шугамын даац, газардуулга, хамгаалалтын төхөөрөмжийн үзүүлэлтийг хамтад нь тооцох шаардлагатай.</div>`},
+<h3>Үндсэн зориулалт</h3><p>Автомат таслуур нь хэлхээг хэт ачаалал болон богино холболтын үед салгаж, цахилгааны шугамыг хамгаалах зориулалттай.</p>
+<h3>Холболтын ерөнхий зарчим</h3><p>Ерөнхий дараалал: <strong>Цахилгаан тэжээл → автомат таслуур → цагийн тохируулагч → ЮНИВАТ халаагуур.</strong> Энэ нь клеммийн холболтын схем биш.</p>
+<h3>Ашиглах заавар</h3><ol><li>Гаднаас нь гэмтэл, түлэгдсэн үнэр, хэвийн бус халалт байгаа эсэхийг шалгана.</li><li>Зөвхөн зориулалтын дагуу асааж, унтраана.</li><li>Таслуур салсан бол шалтгааныг тогтоолгүй дахин дахин залгахгүй.</li><li>Оч, утаа, халалт илэрвэл аюулгүй зайнаас тэжээлийг салгаж цахилгаанчин дуудна.</li></ol>
+<div class="notice"><strong>Анхааруулга:</strong> Самбар нээх, утас холбох, автомат болон кабель сонгох ажлыг мэргэжлийн цахилгаанчин хийнэ.</div>`},
 timer:{title:"Цагийн тохируулагч — холболт ба ашиглалт",html:`
-<h3>Үндсэн зориулалт</h3>
-<p>Цагийн тохируулагч (механик таймер) нь урьдчилан тохируулсан цагийн хуваарийн дагуу халаагуурын тэжээлийг асааж, унтраахад ашиглагдана. Ингэснээр халаалтын ажиллах цагийг төлөвлөх боломжтой.</p>
-<h3>Холболтын ерөнхий зарчим</h3>
-<p>Таймерыг автомат таслуурын дараах хамгаалагдсан хэлхээнд, халаагуурын ачаалал болон таймерын зөвшөөрөгдөх гүйдэлд тохируулан холбоно. Клеммийн байрлал, утасны схем нь загвар бүрд өөр тул зурагнаас таамаглан холбож болохгүй.</p>
-<h3>Цаг тохируулах ерөнхий дараалал</h3>
-<ol><li>Таймерын нүүрэн дээрх загвар, үйлдвэрлэгчийн тэмдэглэгээ болон эргэлтийн сумыг шалгана.</li><li>Цагийн хүрдийг заасан чиглэлд эргүүлж одоогийн цагийг тэмдэглэгээтэй тааруулна.</li><li>Асаах/унтраах интервалыг хүрдний хуваарь эсвэл жижиг сегментээр тохируулдаг эсэхийг тухайн загварын заавраас баталгаажуулна.</li><li>Гараар асаах/автомат горимын сонголт байвал хүссэн горимд тавина.</li><li>Тохируулсны дараа эхний асаалт, унтралтын мөчлөг зөв ажиллаж байгааг гаднаас нь ажиглана.</li></ol>
-<div class="notice"><strong>Загварын тухай:</strong> Зурагт механик цагийн тохируулагч харагдаж байгаа боловч үйлдвэрлэгч, загвар болон сегментийн ON/OFF байрлал тодорхой уншигдахгүй байна. Иймээс яг аль товч/сегментийг аль зүгт шилжүүлэхийг энд таамаглан заагаагүй. Загварын шошго эсвэл урд талын ойрын зургийг өгвөл яг тохируулах алхмыг нэмж болно.</div>
-<h3>Аюулгүй ажиллагаа</h3>
-<ul><li>Таймерын хайрцгийг нээж, клемм болон утсанд хүрэхгүй.</li><li>Халаагуурын нийт ачаалал таймерын нэрлэсэн чадал/гүйдлээс хэтрэх ёсгүй.</li><li>Холболт, хамгаалалт болон анхны туршилтыг мэргэжлийн цахилгаанчин хийж шалгана.</li></ul>`}
+<h3>Үндсэн зориулалт</h3><p>Механик таймер нь урьдчилан тохируулсан цагийн хуваариар халаагуурын тэжээлийг асааж, унтраана.</p>
+<h3>Холболтын ерөнхий зарчим</h3><p>Таймерыг хамгаалагдсан хэлхээнд, халаагуурын ачаалал болон таймерын зөвшөөрөгдөх гүйдэлд тохируулан холбоно. Клеммийн схем загвар бүрд өөр.</p>
+<h3>Цаг тохируулах ерөнхий дараалал</h3><ol><li>Загвар, үйлдвэрлэгчийн тэмдэглэгээ болон эргэлтийн сумыг шалгана.</li><li>Хүрдийг заасан чиглэлд эргүүлж одоогийн цагийг тааруулна.</li><li>Асаах/унтраах интервалыг тухайн загварын зааврын дагуу тохируулна.</li><li>Гараар/автомат горимын сонголт байвал хүссэн горимд тавина.</li><li>Эхний асаалт, унтралтыг ажиглан шалгана.</li></ol>
+<div class="notice"><strong>Загварын тухай:</strong> Үйлдвэрлэгч, загвар болон сегментийн ON/OFF байрлал тодорхой уншигдахгүй тул нарийн товчлуурын дарааллыг таамаглан заагаагүй. Ойрын зураг өгвөл яг тохируулах алхмыг нэмж болно.</div>
+<p>Таймерын хайрцгийг нээж утсанд хүрэхгүй. Холболт болон анхны туршилтыг мэргэжлийн цахилгаанчин хийж шалгана.</p>`}
 };
 const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
 document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
@@ -79,6 +78,20 @@ function close(){modal.classList.remove("open")}
 document.querySelector(".close").addEventListener("click",close);
 modal.addEventListener("click",e=>{if(e.target===modal)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const sceneInner=document.getElementById("sceneInner"),motionBtn=document.getElementById("motionBtn"),motionNote=document.getElementById("motionNote");
+let sensorOn=false,baseGamma=0,baseBeta=0;
+function moveImage(x,y){sceneInner.style.transform="translate3d("+(-x*10)+"px,"+(y*10)+"px,0) scale(1.065) rotateY("+(-x*1.1)+"deg) rotateX("+(y*.7)+"deg)"}
+function onOrientation(e){if(e.gamma===null||e.beta===null)return;if(!sensorOn){baseGamma=e.gamma;baseBeta=e.beta;sensorOn=true}const x=Math.max(-1,Math.min(1,(e.gamma-baseGamma)/24));const y=Math.max(-1,Math.min(1,(e.beta-baseBeta)/24));moveImage(x,y)}
+async function enableMotion(){
+try{
+if(!("DeviceOrientationEvent" in window)){motionNote.textContent="Энэ төхөөрөмж хөдөлгөөн мэдрэгч дэмжихгүй байна.";return}
+if(typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted"){motionNote.textContent="Хөдөлгөөн мэдрэгчийн зөвшөөрөл өгөөгүй байна.";return}}
+window.addEventListener("deviceorientation",onOrientation,true);
+motionBtn.textContent="Хөдөлгөөн мэдрэгч идэвхтэй";
+motionNote.textContent="Утсаа зөөлөн баруун, зүүн болон урагш, хойш хазайлгахад зураг дагаж хөдөлнө.";
+}catch(err){motionNote.textContent="Хөдөлгөөн мэдрэгчийг идэвхжүүлж чадсангүй. Хөтөчийн зөвшөөрлийг шалгана уу."}
+}
+motionBtn.addEventListener("click",enableMotion);
 </script>
 </body>
 </html>
