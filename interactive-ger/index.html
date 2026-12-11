@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173e31">
+<title>ЮНИВАТ — Гэрийн халаалтын төхөөрөмжийн заавар</title>
+<style>
+:root{color-scheme:light;--green:#174b38;--gold:#d6ae54}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#242820;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 18px;background:var(--green);color:white}
+header strong{display:block;font-size:20px;letter-spacing:.04em}
+header span{font-size:13px;opacity:.9}
+main{max-width:900px;margin:auto;padding:16px}
+.intro{font-size:14px;line-height:1.55;margin:0 0 12px}
+.scene{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#ddd;box-shadow:0 5px 24px #0002}
+.scene img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;border:2px solid #fff;background:#0875c9aa;border-radius:14px;box-shadow:0 0 0 3px #0875c955;cursor:pointer;touch-action:manipulation}
+.hotspot:after{content:"";position:absolute;inset:-12px}
+.hotspot:focus-visible{outline:4px solid #ffce57;outline-offset:3px}
+.breaker{left:48%;top:19%;width:15%;height:7%}
+.timer{left:47%;top:59%;width:17%;height:7%}
+.hint{font-size:12px;color:#5b6159;text-align:center;margin:10px 0 0}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.panel{width:min(100%,560px);max-height:82dvh;overflow:auto;background:white;border-radius:20px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 10px 50px #0005}
+.panel h2{margin:0 36px 12px 0;color:var(--green);font-size:21px}
+.panel p,.panel li{font-size:15px;line-height:1.6}
+.close{float:right;border:0;background:#edf1ed;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+footer{text-align:center;font-size:12px;color:#6b7069;padding:20px}
+@media(min-width:700px){main{padding:24px}.modal{align-items:center}.scene img{max-height:78vh;object-fit:contain;background:#e7e3d8}}
+@media(max-width:390px){header strong{font-size:18px}.breaker{left:47%;top:19%;width:17%;height:7.5%}.timer{left:46%;top:59%;width:19%;height:7.5%}}
+</style>
+</head>
+<body>
+<header><strong>ЮНИВАТ</strong><span>Гэрийн халаалтын төхөөрөмжийн танилцуулга</span></header>
+<main>
+<p class="intro">Зураг дээрх төхөөрөмжийг дарж зориулалт болон ашиглах заавартай танилцана уу.</p>
+<div class="scene" aria-label="Монгол гэрийн дотор орчин, цахилгааны төхөөрөмжүүд">
+<img src="ger-interior.png" alt="Монгол гэрийн тооно, унь болон гол баганад байрлах автомат таслуур, цагийн тохируулагч">
+<button class="hotspot breaker" aria-label="Автомат таслуурын мэдээлэл" data-panel="breaker"></button>
+<button class="hotspot timer" aria-label="Цагийн тохируулагчийн мэдээлэл" data-panel="timer"></button>
+</div>
+<p class="hint">Цэнхэр тэмдэглэгээтэй төхөөрөмж дээр дарна уу.</p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
+<section class="panel"><button class="close" aria-label="Хаах">×</button><h2 id="title"></h2><div id="body"></div></section>
+</div>
+<footer>ЮНИВАТ · Цахилгаан төхөөрөмжтэй ажиллахдаа аюулгүй ажиллагааг мөрдөнө үү.</footer>
+<script>
+const data={
+breaker:{title:"Автомат таслуур",html:"<p>Автомат таслуур нь цахилгаан хэлхээг хэт ачаалал болон богино холболтын үед салгаж хамгаалах зориулалттай.</p><ul><li>Асаах, унтраахын өмнө төхөөрөмжийн зааврыг шалгана.</li><li>Таслуур давтан салж байвал дахин дахин залгахгүй.</li><li>Халалт, түлэгдсэн үнэр, оч илэрвэл тэжээлийг аюулгүйгээр салгаж мэргэжлийн цахилгаанчинд хандана.</li><li>Самбарын тагийг нээж, доторх холболтод өөрөө хүрэхгүй.</li></ul>"},
+timer:{title:"Цагийн тохируулагч (таймер)",html:"<p>Цагийн тохируулагч нь халаагуурын тэжээлийг урьдчилан тохируулсан хуваарийн дагуу асааж, унтраахад ашиглагдана.</p><ul><li>Одоогийн цагийг төхөөрөмжийн зааврын дагуу тохируулна.</li><li>Ажиллах болон амрах интервалыг хүссэн хуваариар тохируулна.</li><li>Тохируулга хийсний дараа дараагийн асаалт, унтралтын хугацааг шалгана.</li></ul><p><strong>Тайлбар:</strong> Энэ зурагнаас таймерын яг загвар болон үйлдвэрлэгчийн заавар тодорхойгүй байна. Иймээс товчлуурын нарийн дараалал, хуваарийн жишээг төхөөрөмжийн загвар баталгаажсаны дараа нэмнэ.</p>"}
+};
+const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
+document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
+function close(){modal.classList.remove("open")}
+document.querySelector(".close").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+</script>
+</body>
+</html>
