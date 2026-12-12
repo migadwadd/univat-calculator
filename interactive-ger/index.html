@@ -66,11 +66,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 .advice-btn:nth-child(5){animation-delay:3.45s}
 .advice-btn:nth-child(6){animation-delay:4.25s}
 .advice-btn:nth-child(7){animation-delay:5.05s}
-.advice-btn[data-panel="heatingWeak"]{grid-column:1 / -1;min-height:112px;padding:18px 20px;border:2px solid var(--yellow);border-left:7px solid var(--yellow);border-radius:14px;background:linear-gradient(100deg,#393019 0%,#24211a 55%,#1b1d1f 100%);color:#fff;font-size:17px;font-weight:800;box-shadow:0 0 0 2px rgba(255,210,70,.12),0 8px 22px rgba(0,0,0,.22);opacity:1;transform:none;animation:none}
+.advice-btn[data-panel="heatingWeak"]{grid-column:1 / -1;min-height:112px;padding:18px 20px;border:2px solid var(--yellow);border-left:7px solid var(--yellow);border-radius:14px;background:linear-gradient(100deg,#393019 0%,#24211a 55%,#1b1d1f 100%);color:#fff;font-size:17px;font-weight:800;box-shadow:0 0 0 2px rgba(255,210,70,.12),0 8px 22px rgba(0,0,0,.22);opacity:1;transform:none;animation:adviceBorderPulse 2.2s ease-in-out infinite}
+@keyframes adviceBorderPulse{0%,100%{border-color:var(--yellow);box-shadow:0 0 0 3px #f4c54235,0 0 12px #f4c54277,0 8px 22px rgba(0,0,0,.22)}50%{border-color:#ffe58a;box-shadow:0 0 0 6px #f4c54266,0 0 25px #f4c542cc,0 8px 22px rgba(0,0,0,.22)}}
 .advice-btn[data-panel="heatingWeak"]:before{content:"АНХААРАХ ЗӨВЛӨМЖ";display:block;color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
 .advice-btn[data-panel="heatingWeak"]:after{font-size:12px;margin-top:9px}
 @keyframes adviceRise{to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.advice-btn{opacity:1;transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.advice-btn{opacity:1;transform:none;animation:none}.advice-btn[data-panel="heatingWeak"]{animation:none}}
 </style>
 </head>
 <body>
