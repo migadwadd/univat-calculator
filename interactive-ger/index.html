@@ -102,7 +102,24 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 </div>
 </section>
 
+<section class="advice" aria-labelledby="electricityCalcTitle" style="margin-top:18px">
+  <div style="padding:18px;border:1px solid #d6b43b;border-radius:14px;background:linear-gradient(110deg,#29271e,#202326);text-align:center">
+    <h2 id="electricityCalcTitle" style="margin:0 0 8px;color:var(--yellow)">Цахилгаан төлбөрийн тооцоолол</h2>
+    <p style="margin:0 0 14px;color:#f0f0ec;font-size:14px;line-height:1.5">Халаалтын цахилгаан зарцуулалт болон төлбөрөө тооцоолоорой.</p>
+    <button type="button" id="openElectricityCalc" style="border:0;border-radius:10px;padding:13px 22px;background:var(--yellow);color:#242424;font-size:15px;font-weight:800;cursor:pointer">Цахилгаан төлбөр тооцоолох →</button>
+  </div>
+</section>
+
 </main>
+<div id="electricityCalcOverlay" style="display:none;position:fixed;inset:0;z-index:20;background:#111e;padding:10px;align-items:center;justify-content:center">
+  <div style="width:min(100%,1100px);height:min(94dvh,900px);background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 50px #000b">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#202326;color:#fff">
+      <strong style="font-size:15px">ЮНИВАТ · Цахилгаан төлбөрийн тооцоолол</strong>
+      <button type="button" id="closeElectricityCalc" aria-label="Хаах" style="border:0;border-radius:8px;padding:7px 12px;background:var(--yellow);color:#222;font-size:20px;font-weight:800;cursor:pointer">×</button>
+    </div>
+    <iframe title="ЮНИВАТ цахилгаан төлбөрийн тооцоолуур" src="https://univat-order.pages.dev/" style="width:100%;height:100%;border:0;background:#fff"></iframe>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
 <section class="panel"><button class="close" aria-label="Хаах">×</button><h2 id="title"></h2><div id="body"></div></section>
 </div>
@@ -160,6 +177,10 @@ bill:{title:"Дулаан алдагдал ба цахилгааны зарда�
 };
 const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
 document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
+const electricityCalcOverlay=document.getElementById("electricityCalcOverlay");
+document.getElementById("openElectricityCalc").addEventListener("click",()=>{electricityCalcOverlay.style.display="flex";document.body.style.overflow="hidden"});
+document.getElementById("closeElectricityCalc").addEventListener("click",()=>{electricityCalcOverlay.style.display="none";document.body.style.overflow=""});
+electricityCalcOverlay.addEventListener("click",e=>{if(e.target===electricityCalcOverlay){electricityCalcOverlay.style.display="none";document.body.style.overflow=""}});
 function close(){modal.classList.remove("open")}
 document.querySelector(".close").addEventListener("click",close);
 modal.addEventListener("click",e=>{if(e.target===modal)close()});
