@@ -56,6 +56,17 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 .advice-btn:after{content:"Дэлгэрэнгүй →";display:block;color:var(--yellow);font-size:11px;font-weight:600;margin-top:6px}
 .advice-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 @media(min-width:620px){.advice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Анхаарах зүйлсийн картууд нэг нэгээрээ аажмаар гарч ирнэ */
+.advice-btn{opacity:0;transform:translateY(18px);animation:adviceRise .9s cubic-bezier(.2,.7,.25,1) forwards}
+.advice-btn:nth-child(1){animation-delay:.25s}
+.advice-btn:nth-child(2){animation-delay:1.05s}
+.advice-btn:nth-child(3){animation-delay:1.85s}
+.advice-btn:nth-child(4){animation-delay:2.65s}
+.advice-btn:nth-child(5){animation-delay:3.45s}
+.advice-btn:nth-child(6){animation-delay:4.25s}
+@keyframes adviceRise{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.advice-btn{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
