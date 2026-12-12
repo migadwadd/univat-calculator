@@ -10,8 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{padding:16px 18px;background:#080909;color:var(--white);border-bottom:1px solid #343434}
-header strong{display:block;font-size:20px;letter-spacing:.05em;color:var(--yellow)}
-header span{font-size:13px;color:#ddd}
+header span{display:block;font-size:clamp(20px,4vw,27px);font-weight:850;letter-spacing:.01em;line-height:1.2;color:var(--yellow)}
 main{max-width:900px;margin:auto;padding:16px}
 .intro{font-size:14px;line-height:1.55;margin:0 0 12px;color:#eee}
 .motion-row{display:flex;justify-content:center;margin:0 0 12px}
@@ -80,7 +79,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 </style>
 </head>
 <body>
-<header><strong>ЮНИВАТ</strong><span>Юниват халаалт, цахилгаан паарны үйлдвэр</span></header>
+<header><span>Юниват халаалт, цахилгаан паарны үйлдвэр</span></header>
 <main>
 <p class="intro">Доорх зураг дээр шар хүрээтэй, <strong style="color:var(--yellow)">“ДАРЖ ҮЗЭХ”</strong> гэсэн тэмдэглэгээтэй төхөөрөмж дээр дарж холболт, ашиглалтын заавартай танилцана уу.</p>
 <div class="scene" aria-label="Монгол гэрийн дотор орчин, гол баганад байрлах автомат таслуур, цагийн тохируулагч болон дулааны тохируулагч">
