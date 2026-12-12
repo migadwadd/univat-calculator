@@ -18,7 +18,7 @@ main{max-width:900px;margin:auto;padding:16px}
 .motion-btn{border:1px solid var(--yellow);border-radius:999px;background:var(--yellow);color:#171717;padding:11px 17px;font-size:14px;font-weight:750;cursor:pointer;touch-action:manipulation}
 .motion-note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 10px}
 .scene{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#222;box-shadow:0 5px 26px #0009;border:1px solid #454545;perspective:900px;touch-action:pan-y}
-.scene-inner{position:relative;width:100%;transform:translate3d(0,0,0) scale(1.035);transform-origin:center;transition:transform .12s ease-out;will-change:transform}
+.scene-inner{position:relative;width:100%;transform:translate3d(0,0,0) scale(1.045);transform-origin:center;will-change:transform;animation:gentleSceneMotion 9s ease-in-out infinite alternate}
 .scene img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .hotspot{position:absolute;border:2px solid var(--yellow);background:#f4c54220;border-radius:13px;box-shadow:0 0 0 3px #f4c54235,0 0 18px #f4c54299;cursor:pointer;touch-action:manipulation;padding:0;animation:devicePulse 2.2s ease-in-out infinite;transition:background .2s,box-shadow .2s}
 .hotspot:hover,.hotspot:focus-visible{background:#f4c54255;box-shadow:0 0 0 5px #f4c54266,0 0 26px #f4c542dd}
@@ -45,22 +45,21 @@ main{max-width:900px;margin:auto;padding:16px}
 .close{float:right;border:1px solid #555;background:#292b2d;color:white;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 @media(min-width:700px){main{padding:24px}.modal{align-items:center}.scene img{max-height:78vh;object-fit:contain;background:#222}}
-@media(prefers-reduced-motion:reduce){.scene-inner{transition:none}}
+@keyframes gentleSceneMotion{0%{transform:translate3d(-5px,0,0) scale(1.045)}50%{transform:translate3d(4px,-3px,0) scale(1.055)}100%{transform:translate3d(0,3px,0) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.scene-inner{animation:none}}
 </style>
 </head>
 <body>
 <header><strong>ЮНИВАТ</strong><span>Гэрийн халаалтын төхөөрөмжийн танилцуулга</span></header>
 <main>
-<p class="intro">Зураг дээрх төхөөрөмжүүд дээр дарж зориулалт, холболтын ерөнхий зарчим болон ашиглах заавартай танилцана уу.</p>
-<div class="motion-row"><button class="motion-btn" id="motionBtn">Утасны хөдөлгөөнөөр харах</button></div>
-<p class="motion-note" id="motionNote">Товчийг нэг удаа дарж хөдөлгөөн мэдрэгчийг зөвшөөрнө үү. Зураг утас хазайхад зөөлөн дагаж шилжинэ.</p>
+<p class="intro">Зураг дээрх төхөөрөмжүүд дээр дарж холболт, ашиглалтын заавартай танилцана уу?</p>
 <div class="scene" aria-label="Монгол гэрийн дотор орчин, гол баганад байрлах автомат таслуур болон цагийн тохируулагч">
 <div class="scene-inner" id="sceneInner">
 <img src="kwert-image.webp" alt="Монгол гэрийн тооно, унь болон гол баганад байрлах автомат таслуур, цагийн тохируулагч">
 <button class="hotspot breaker" aria-label="Автомат таслуурын дэлгэрэнгүй заавар" data-panel="breaker"></button>
 <button class="hotspot timer" aria-label="Цагийн тохируулагчийн дэлгэрэнгүй заавар" data-panel="timer"></button>
 </div></div>
-<p class="hint">Автомат таслуур эсвэл цагийн тохируулагч дээр дарна уу.</p>
+
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
 <section class="panel"><button class="close" aria-label="Хаах">×</button><h2 id="title"></h2><div id="body"></div></section>
@@ -86,20 +85,6 @@ function close(){modal.classList.remove("open")}
 document.querySelector(".close").addEventListener("click",close);
 modal.addEventListener("click",e=>{if(e.target===modal)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const sceneInner=document.getElementById("sceneInner"),motionBtn=document.getElementById("motionBtn"),motionNote=document.getElementById("motionNote");
-let sensorOn=false,baseGamma=0,baseBeta=0;
-function moveImage(x,y){sceneInner.style.transform="translate3d("+(-x*10)+"px,"+(y*10)+"px,0) scale(1.065) rotateY("+(-x*1.1)+"deg) rotateX("+(y*.7)+"deg)"}
-function onOrientation(e){if(e.gamma===null||e.beta===null)return;if(!sensorOn){baseGamma=e.gamma;baseBeta=e.beta;sensorOn=true}const x=Math.max(-1,Math.min(1,(e.gamma-baseGamma)/24));const y=Math.max(-1,Math.min(1,(e.beta-baseBeta)/24));moveImage(x,y)}
-async function enableMotion(){
-try{
-if(!("DeviceOrientationEvent" in window)){motionNote.textContent="Энэ төхөөрөмж хөдөлгөөн мэдрэгч дэмжихгүй байна.";return}
-if(typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted"){motionNote.textContent="Хөдөлгөөн мэдрэгчийн зөвшөөрөл өгөөгүй байна.";return}}
-window.addEventListener("deviceorientation",onOrientation,true);
-motionBtn.textContent="Хөдөлгөөн мэдрэгч идэвхтэй";
-motionNote.textContent="Утсаа зөөлөн баруун, зүүн болон урагш, хойш хазайлгахад зураг дагаж хөдөлнө.";
-}catch(err){motionNote.textContent="Хөдөлгөөн мэдрэгчийг идэвхжүүлж чадсангүй. Хөтөчийн зөвшөөрлийг шалгана уу."}
-}
-motionBtn.addEventListener("click",enableMotion);
 </script>
 </body>
 </html>
