@@ -47,6 +47,15 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 @media(min-width:700px){main{padding:24px}.modal{align-items:center}.scene img{max-height:78vh;object-fit:contain;background:#222}}
 @keyframes gentleSceneMotion{0%{transform:translate3d(-5px,0,0) scale(1.045)}50%{transform:translate3d(4px,-3px,0) scale(1.055)}100%{transform:translate3d(0,3px,0) scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.scene-inner{animation:none}}
+
+.advice{margin:22px 0 8px}
+.advice h2{font-size:18px;color:var(--yellow);margin:0 0 6px}
+.advice-lead{font-size:13px;line-height:1.5;color:#ddd;margin:0 0 12px}
+.advice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.advice-btn{min-height:76px;text-align:left;border:1px solid #62552d;border-radius:12px;background:#1b1d1f;color:#fff;padding:12px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer}
+.advice-btn:after{content:"Дэлгэрэнгүй →";display:block;color:var(--yellow);font-size:11px;font-weight:600;margin-top:6px}
+.advice-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media(min-width:620px){.advice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -59,6 +68,20 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 <button class="hotspot breaker" aria-label="Автомат таслуурын дэлгэрэнгүй заавар" data-panel="breaker"></button>
 <button class="hotspot timer" aria-label="Цагийн тохируулагчийн дэлгэрэнгүй заавар" data-panel="timer"></button>
 </div></div>
+
+
+<section class="advice" aria-labelledby="adviceTitle">
+<h2 id="adviceTitle">Халаалт ашиглах үед анхаарах зүйлс</h2>
+<p class="advice-lead">Доорх асуудал тус бүр дээр дарж шалтгаан болон авах арга хэмжээний талаар дэлгэрэнгүй уншина уу.</p>
+<div class="advice-grid">
+<button class="advice-btn" data-panel="voltage">Цахилгааны хүчдэл 220 В-оос бага байх</button>
+<button class="advice-btn" data-panel="toono">Тооно, яндангийн хэсгээр дулаан алдах</button>
+<button class="advice-btn" data-panel="door">Хаалганы дулаалга муу байх</button>
+<button class="advice-btn" data-panel="skirt">Гэрийн хаяа дулаалгагүй байх</button>
+<button class="advice-btn" data-panel="floor">Шалны дулаалга хийгдээгүй байх</button>
+<button class="advice-btn" data-panel="bill">Дулаан алдагдлаас шалтгаалсан цахилгааны зардал</button>
+</div>
+</section>
 
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
@@ -77,10 +100,31 @@ timer:{title:"Цагийн тохируулагч — холболт ба аши
 <h3>Үндсэн зориулалт</h3><p>Механик цагийн тохируулагч нь урьдчилан тохируулсан цагийн хуваарийн дагуу халаалтын төхөөрөмжийг автоматаар асааж, унтраах зориулалттай.</p>
 <h3>Холболтын ерөнхий зарчим</h3><p>Цагийн тохируулагчийн цахилгааны холболтыг зурагт үзүүлсэн схемийн дагуу гүйцэтгэнэ.</p><ul><li><strong>Оролтын хэсэг (INPUT):</strong> 220 В цахилгаан тэжээлийн утсыг холбоно.</li><li><strong>Гаралтын хэсэг (OUTPUT):</strong> Халаалтын төхөөрөмжийн тэжээлийн кабелийг холбоно.</li></ul><p>Холболт хийхийн өмнө цахилгаан тэжээлийг бүрэн салгасан байна.</p>
 <h3>Цаг тохируулах заавар</h3><p>Цагийн тохируулагчийн цаг болон ажиллах хуваарийг хэрхэн тохируулах талаар дэлгэрэнгүй зааврыг дараах видеоноос үзнэ үү.</p><a class="video-link" href="https://www.youtube.com/shorts/bHaLhjKR5XU" target="_blank" rel="noopener noreferrer">▶ Цагийн тохируулагч тохируулах заавар — Видео үзэх</a>
-<h3>АНХААРУУЛГА</h3><div class="notice">Цахилгааны холболтыг зөвхөн мэргэжлийн цахилгаанчинаар хийлгэнэ. Төхөөрөмжийн оролт, гаралтын холболтыг тогтмол шалгаж байх шаардлагатай.</div>`}
+<h3>АНХААРУУЛГА</h3><div class="notice">Цахилгааны холболтыг зөвхөн мэргэжлийн цахилгаанчинаар хийлгэнэ. Төхөөрөмжийн оролт, гаралтын холболтыг тогтмол шалгаж байх шаардлагатай.</div>`},
+voltage:{title:"Цахилгааны хүчдэл 220 В-оос бага байх",html:`
+<p>ЮНИВАТ халаалт 220 В тэжээлд ажиллахаар тооцоологдсон. Сүлжээний хүчдэл 210 В, 200 В, 190 В хүртэл буурах үед халаагчийн гаргах чадал мэдэгдэхүйц буурч, өрөө дулаацах хугацаа уртсаж болно.</p>
+<p>Ийм үед хэрэглэгч халаалт сул байна гэж андуурах, төхөөрөмжийн ажиллагаатай холбоотой асуудал гэж үзэх тохиолдол гарч болно. Бага хүчдэл нь халаагчийн бүх хэсгийн халалтад нөлөөлөх боломжтой; харин зөвхөн доод хэсэг сул халж байвал тэжээлээс гадна халаагчийн элемент, холболтыг тусад нь шалгуулах хэрэгтэй.</p>
+<h3>Зөвлөмж</h3><ul><li>Халаалт ажиллаж байх үеийн хүчдэлийг мэргэжлийн хүнээр хэмжүүлнэ.</li><li>Хүчдэл тогтмол бага байвал цахилгаан түгээх байгууллагад хандаж шалгуулна.</li><li>Халаагчийн холболт, кабель, элементэд гэмтэл байгаа эсэхийг цахилгаанчинд шалгуулна.</li></ul>
+<div class="notice">Хүчдэл хэмжих болон цахилгаан холболт шалгах ажлыг мэргэжлийн цахилгаанчнаар хийлгэнэ. Хүчдэл бага үед төхөөрөмжийг өөрөө задлах, холболт өөрчлөхийг хориглоно.</div>`},
+toono:{title:"Тооно, яндангийн хэсгээр дулаан алдах",html:`
+<p>Тооно, яндангийн нүх болон тэдгээрийн завсар зайгаар дулаан гадагшилж, гаднаас хүйтэн агаар нэвтэрвэл гэрийн доторх дулаан тогтохгүй.</p>
+<h3>Зөвлөмж</h3><ul><li>Тоононы таг, бүтээлэг болон холболтын завсрыг шалгаж дулаална.</li><li>Яндангийн эргэн тойрны зай завсрыг зориулалтын, галын аюулгүй шаардлага хангасан материалаар битүүлнэ.</li><li>Агааржуулалтыг бүрэн хааж, аюултай нөхцөл үүсгэхгүй байх хэрэгтэй.</li></ul>`},
+door:{title:"Хаалганы дулаалга муу байх",html:`
+<p>Хаалга нимгэн, завсар ихтэй эсвэл дулаалгагүй бол хүйтэн агаар нэвтэрч, дулаан гадагшилна. Үүний улмаас халаалт ажиллаж байсан ч гэрийн температур хүссэн хэмжээнд хүрэхгүй байж болно.</p>
+<h3>Зөвлөмж</h3><ul><li>Хаалганы хүрээ, доод хэсгийн завсрыг шалгаж чигжээс хийнэ.</li><li>Хаалганд дулаалгын давхарга, дулаан тусгаарлах хөшиг ашиглах боломжийг судална.</li><li>Хаалга хаагдах үед завсар үлдэж байгаа эсэхийг шалгана.</li></ul>`},
+skirt:{title:"Гэрийн хаяа дулаалгагүй байх",html:`
+<p>Гэрийн хаяа буюу шал, ханын уулзвар орчмоор гадна агаар нэвтрэх, дулаан алдагдах боломжтой. Хаяаг дотор болон гадна талаас нь дулаалаагүй бол халаалтын үр дүн буурч болно.</p>
+<h3>Зөвлөмж</h3><ul><li>Хаяаны тойрсон завсар, салхи сийгэх хэсгийг шалгана.</li><li>Дотор болон гадна талаас нь тохирох дулаалгын материал ашиглан дулаална.</li><li>Дулаалгын материал чийг авах, салхинд хийсэхээс хамгаалж зөв бэхэлнэ.</li></ul>`},
+floor:{title:"Шалны дулаалга хийгдээгүй байх",html:`
+<p>Шалны доорх дулаалга хангалтгүй бол газартай харьцах хэсгээр дулаан алдагдаж, хөл орчим хүйтэн мэдрэгдэнэ. Ийм үед халаалт ажилласан ч гэрийн доторх тав тухтай дулаан бүрдэхгүй байж болно.</p>
+<h3>Зөвлөмж</h3><ul><li>Шалны хийц, доод хэсгээр хүйтэн агаар нэвтэрч байгаа эсэхийг шалгана.</li><li>Боломжтой бол шалны доод болон дээд бүтцэд тохирсон дулаалга хийнэ.</li><li>Дулаалгын материал сонгохдоо чийг, галын аюулгүй байдлын шаардлагыг харгалзана.</li></ul>`},
+bill:{title:"Дулаан алдагдал ба цахилгааны зардал",html:`
+<p>Гэрийн дулаалга муу, тооно болон яндангийн завсар, хаалга, хаяа, шалны хэсгээр дулаан их алдагдаж байвал халаалт удаан хугацаанд ажиллах шаардлагатай болно. Үүний улмаас цахилгааны хэрэглээ болон төлбөр нэмэгдэх эрсдэлтэй.</p>
+<h3>Зөвлөмж</h3><ul><li>Халаалтын чадлыг нэмэхээс өмнө гэрийн дулаан алдагдлын гол цэгүүдийг шалгана.</li><li>Тооно, яндан, хаалга, хаяа, шалны дулаалгыг сайжруулна.</li><li>Цахилгааны хэрэглээг тоолуурын заалтаар тогтмол хянаж, халаалтын ажиллах хуваарийг зөв тохируулна.</li></ul>
+<div class="notice">Халаалт хэвийн ажиллаж байгаа ч гэр дулаацахгүй байвал зөвхөн төхөөрөмжөөс шалтгаалж байна гэж үзэхгүй. Цахилгаан тэжээл болон гэрийн дулаалга хоёуланг нь шалгах нь зүйтэй.</div>`}
 };
 const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
-document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
+document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>{const d=data[b.dataset.panel];title.textContent=d.title;body.innerHTML=d.html;modal.classList.add("open")}));
 function close(){modal.classList.remove("open")}
 document.querySelector(".close").addEventListener("click",close);
 modal.addEventListener("click",e=>{if(e.target===modal)close()});
