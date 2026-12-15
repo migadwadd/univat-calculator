@@ -113,7 +113,10 @@ body.high-loss-mode .wrap > section:nth-of-type(n+3){display:none!important}
 
 /* Expandable voltage explanation */
 .heater-voltage-explain{margin:12px 0;padding:12px 14px;border:1px solid #d6b44b;border-radius:12px;background:#fffaf0;color:#263238}
-.heater-voltage-explain summary{cursor:pointer;font-weight:700;color:#70520b;line-height:1.5}
+.heater-voltage-explain summary{cursor:pointer;font-weight:700;color:#70520b;line-height:1.5;padding:11px 13px;border:2px solid #e0b629;border-radius:10px;background:#fff8df;animation:heater-voltage-glow 1.8s ease-in-out infinite;list-style-position:inside}
+.heater-voltage-tap{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:20px;background:#f4d66f;color:#5d4500;font-size:.86em;font-weight:800;white-space:nowrap}
+@keyframes heater-voltage-glow{0%,100%{border-color:#e5c34e;box-shadow:0 0 3px rgba(224,182,41,.18)}50%{border-color:#f0a900;box-shadow:0 0 12px rgba(240,169,0,.55)}}
+@media(prefers-reduced-motion:reduce){.heater-voltage-explain summary{animation:none}}
 .heater-voltage-explain summary:hover{text-decoration:underline}
 .heater-voltage-explain-body{padding-top:10px;line-height:1.65}
 .heater-voltage-explain-body p{margin:8px 0}
@@ -183,7 +186,7 @@ body.high-loss-mode .wrap > section:nth-of-type(n+3){display:none!important}
     </ul>
 
     <details class="heater-voltage-explain">
-      <summary>Яагаад цахилгаан хүчдэл багасахад халаалтын халалт дагаж багасдаг вэ? Дэлгэрэнгүй тайлбар</summary>
+      <summary>Яагаад цахилгаан хүчдэл багасахад халаалтын халалт дагаж багасдаг вэ? <span class="heater-voltage-tap">Дарж үзэх</span></summary>
       <div class="heater-voltage-explain-body">
         <p>ЮНИВАТ-ын чулуун хавтантай халаалт нь цахилгаан энергийг дулаан болгон хувиргадаг. Цахилгаан хүчдэл хэвийн үед халаагч тооцоолсон чадлаараа ажиллана. Харин хүчдэл буурахад халаалтын гүйдэл багасаж, ялгаруулах дулааны чадал мөн буурна.</p>
         <p><strong>Жишээ:</strong> 220 В-д 1.5 кВт чадалтай халаагчийн хүчдэл 200 В болж буурвал бодит чадал ойролцоогоор <strong>1.24 кВт</strong> болно. Өөрөөр хэлбэл хэвийн үеийнхээс бага дулаан ялгаруулна.</p>
