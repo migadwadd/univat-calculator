@@ -76,6 +76,12 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:430px}th,td{t
  .shared-supply-disclosure{margin:12px 0;border:1px solid #e7bd68;border-radius:11px;background:#fffaf0;overflow:hidden}.shared-supply-disclosure>summary{padding:13px 14px;cursor:pointer;font-weight:800;color:#75490a;list-style:none}.shared-supply-disclosure>summary::-webkit-details-marker{display:none}.shared-supply-disclosure>summary:after{content:'＋';float:right;font-size:18px}.shared-supply-disclosure[open]>summary:after{content:'−'}.shared-supply-disclosure>summary span{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#9a6a25}.shared-supply-disclosure .shared-supply-warning{margin:0;padding:13px;border:0;border-top:1px solid #f0d9a9;border-radius:0;background:#fff9eb}
 .usage-cycle{margin:10px 0 12px;padding:12px;border:1px solid #c9dcf5;border-radius:10px;background:#fff}.usage-cycle>strong,.usage-breakdown>strong{display:block;margin-bottom:7px}.usage-cycle p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 5px}.cycle-on{padding:6px 9px;border-radius:7px;background:#e5f2ff;color:#14549a}.cycle-off{padding:6px 9px;border-radius:7px;background:#edf5e9;color:#356b2b}.cycle-arrow{font-weight:800;color:#64748b}.usage-cycle small{color:#64748b}.usage-breakdown{margin:10px 0;padding:11px 12px;border:1px solid #dce5f0;border-radius:10px;background:#fff}.usage-breakdown>strong{color:#294b70}.usage-breakdown p{margin:7px 0}.usage-total{margin:10px 0;padding:12px;border-radius:10px;background:#eaf3ff}.usage-total p{margin:5px 0}.usage-total p:last-child{font-size:15px;color:#174f91}
  .shared-supply-warning{margin-top:14px;padding:15px;border:1px solid #f0c36d;border-radius:11px;background:#fff9eb;color:#62440d;font-size:13px;line-height:1.65}.shared-supply-warning h3{margin:0 0 8px;color:#8b4b08;font-size:15px;line-height:1.45}.shared-supply-warning p{margin:7px 0}.shared-supply-warning ul{margin:8px 0;padding-left:20px}.shared-supply-warning li{margin:5px 0}.shared-supply-note{padding:10px 11px;border-radius:8px;background:#ffefcf;font-weight:700}
+/* Show calculator steps only after meter type is selected */
+body:not(.calculator-started) #insulation-choice,
+body:not(.calculator-started) #building-info,
+body:not(.calculator-started) #room-info,
+body:not(.calculator-started) #calculation-result{display:none!important}
+/* Keep weather tucked away until the visitor opens it */
 /* Keep the full heating calculator visible on page load */
 .usage-toggle{display:block;width:100%;margin-top:9px;padding:9px 10px;border:1px solid #1769e0;border-radius:9px;background:#fff;color:#1769e0;font-weight:700;cursor:pointer}
 .usage-toggle:hover{background:#eef5ff}
@@ -224,11 +230,11 @@ body.high-loss-mode .wrap > section:nth-of-type(n+3){display:none!important}
   </ul>
   <div class="high-loss-note">Тиймээс энэ сонголтод бүтээгдэхүүн, чадал болон цахилгааны төлбөрийн тооцооллыг харуулахгүй. Эхлээд сууцны дулаалгыг сайжруулахыг зөвлөж байна.</div>
 </div>
-<section class="card"><h2 class="st">3. Байшингийн мэдээлэл</h2><div class="grid"><div><label for="ceiling">Таазны өндөр (метр)</label><input id="ceiling" max="2.6" min="0.1" step=".01" type="number" value="2.6"/><div class="hint">Дээд хэмжээ: 2.6 метр.</div></div></div><div class="warning" id="ceiling-warning"></div></section>
-<section class="card"><h2 class="st">4. Өрөө бүрийн талбайг оруулна уу</h2><div class="info">Зөвхөн өрөө бүрийн талбайн хэмжээг оруулна уу.</div>
+<section class="card" id="building-info"><h2 class="st">3. Байшингийн мэдээлэл</h2><div class="grid"><div><label for="ceiling">Таазны өндөр (метр)</label><input id="ceiling" max="2.6" min="0.1" step=".01" type="number" value="2.6"/><div class="hint">Дээд хэмжээ: 2.6 метр.</div></div></div><div class="warning" id="ceiling-warning"></div></section>
+<section class="card" id="room-info"><h2 class="st">4. Өрөө бүрийн талбайг оруулна уу</h2><div class="info">Зөвхөн өрөө бүрийн талбайн хэмжээг оруулна уу.</div>
 <div class="room-list" id="rooms"><div class="room"><div><label>Өрөөний талбайн хэмжээ (м²)</label><input class="room-area" min="0" placeholder="Жишээ: 20" step=".1" type="number" value="20"/></div><button class="remove" disabled="" type="button">Устгах</button></div></div>
 <div class="actions"><button class="secondary" id="add" type="button">＋ Өрөө нэмэх</button><button class="primary" id="calc" type="button">Тооцоолох</button></div></section>
-<section class="card"><h2 class="st">5. Таны халаалтын тооцоо</h2><div class="result"><div class="rl">Хямдарсан нийт үнэ</div><div class="big" id="total-price">— ₮</div><div class="rl">Үндсэн үнэ: <span id="total-base">— ₮</span></div><div class="savings">Таны хэмнэлт: <strong id="total-saving">— ₮</strong></div><div class="metrics"><div class="metric"><span>Нийт суурилах чадал</span><strong id="total-power">— кВт</strong></div><div class="metric monthly-metric"><span>⚡ Сарын цахилгааны зардал</span><strong id="monthly">— ₮</strong><small>Жишиг тооцоолол</small><button class="usage-toggle" id="usage-toggle" type="button" aria-expanded="false">Дэлгэрэнгүй үзэх</button></div><div class="metric"><span>Нийт халаагуурын тоо</span><strong id="unit-count">— ш</strong></div><div class="metric"><span>Үнэгүй цагийн тохируулга</span><strong id="timer-count">— ш</strong></div></div><div id="usage-summary" class="usage-summary" hidden></div><div id="details" style="margin-top:12px"></div></div>
+<section class="card" id="calculation-result"><h2 class="st">5. Таны халаалтын тооцоо</h2><div class="result"><div class="rl">Хямдарсан нийт үнэ</div><div class="big" id="total-price">— ₮</div><div class="rl">Үндсэн үнэ: <span id="total-base">— ₮</span></div><div class="savings">Таны хэмнэлт: <strong id="total-saving">— ₮</strong></div><div class="metrics"><div class="metric"><span>Нийт суурилах чадал</span><strong id="total-power">— кВт</strong></div><div class="metric monthly-metric"><span>⚡ Сарын цахилгааны зардал</span><strong id="monthly">— ₮</strong><small>Жишиг тооцоолол</small><button class="usage-toggle" id="usage-toggle" type="button" aria-expanded="false">Дэлгэрэнгүй үзэх</button></div><div class="metric"><span>Нийт халаагуурын тоо</span><strong id="unit-count">— ш</strong></div><div class="metric"><span>Үнэгүй цагийн тохируулга</span><strong id="timer-count">— ш</strong></div></div><div id="usage-summary" class="usage-summary" hidden></div><div id="details" style="margin-top:12px"></div></div>
 <div class="tablewrap"><table><thead><tr><th>Загвар</th><th class="num">Талбай</th><th class="num">Чадал</th><th class="num">Үндсэн үнэ</th><th class="num">Хямдарсан үнэ</th></tr></thead><tbody>
 <tr><td>1 хавтант</td><td class="num">4–10 м²</td><td class="num">0.5 кВт</td><td class="num"><span class="price-old">315,000 ₮</span></td><td class="num"><span class="price-new">215,000 ₮</span></td></tr>
 <tr><td>2 хавтант</td><td class="num">10–18 м²</td><td class="num">1.0 кВт</td><td class="num"><span class="price-old">395,000 ₮</span></td><td class="num"><span class="price-new">295,000 ₮</span></td></tr>
@@ -507,13 +513,13 @@ $('usage-toggle').addEventListener('click',()=>{
 calculate();
 </script>
 <div id="univat-snow-layer" aria-hidden="true"></div>
-<aside id="univat-weather" aria-label="Улаанбаатар хотын одоогийн цаг агаар">
+<aside id="univat-weather" class="uw-hidden" aria-label="Улаанбаатар хотын одоогийн цаг агаар">
   <div class="uw-top"><div class="uw-city">УЛААНБААТАР</div><div class="uw-top-right"><span class="uw-daynight" id="uw-daynight" aria-label="Өдөр эсвэл шөнө">☀️</span></div><button class="uw-close" id="uw-weather-close" type="button" aria-label="Цаг агаарын картыг хаах">×</button></div>
   <div class="uw-main"><div class="uw-temp" id="uw-temp">--°</div><span class="uw-icon" id="uw-icon">🌤️</span></div>
   <div class="uw-detail" id="uw-detail">Цаг агаар ачаалж байна…</div>
   <div class="uw-feels" id="uw-feels">Мэдрэгдэх температур: --°</div>
   </aside>
-<button id="univat-weather-toggle" type="button" aria-label="Цаг агаарыг харуулах">☀️ Цаг агаар</button>
+<button id="univat-weather-toggle" class="uw-visible" type="button" aria-label="Цаг агаарыг харуулах">☀️ Цаг агаар</button>
 <script id="univat-winter-script">
 (function(){
  const layer=document.getElementById('univat-snow-layer');
