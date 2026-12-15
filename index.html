@@ -450,7 +450,6 @@ calculate();
  if(layer){for(let i=0;i<34;i++){const flake=document.createElement('span');flake.className='univat-snowflake';flake.textContent=i%5===0?'❄':'•';flake.style.left=(Math.random()*100)+'%';flake.style.setProperty('--snow-size',(5+Math.random()*9)+'px');flake.style.setProperty('--snow-time',(9+Math.random()*13)+'s');flake.style.setProperty('--snow-delay',(-Math.random()*20)+'s');flake.style.setProperty('--snow-drift',(-35+Math.random()*70)+'px');layer.appendChild(flake);}}
  const icons={0:['☀️','🌙'],1:['🌤️','🌙'],2:['⛅','☁️'],3:['☁️','☁️'],45:['🌫️','🌫️'],48:['🌫️','🌫️'],51:['🌦️','🌧️'],53:['🌦️','🌧️'],55:['🌧️','🌧️'],56:['🌧️','🌧️'],57:['🌧️','🌧️'],61:['🌧️','🌧️'],63:['🌧️','🌧️'],65:['🌧️','🌧️'],66:['🌧️','🌧️'],67:['🌧️','🌧️'],71:['🌨️','🌨️'],73:['❄️','❄️'],75:['❄️','❄️'],77:['❄️','❄️'],80:['🌧️','🌧️'],81:['🌧️','🌧️'],82:['🌧️','🌧️'],85:['🌨️','🌨️'],86:['🌨️','🌨️'],95:['⛈️','⛈️'],96:['⛈️','⛈️'],99:['⛈️','⛈️']};
  const descriptions={0:'Цэлмэг',1:'Бага зэрэг цэлмэг',2:'Үүлэрхэг',3:'Бүрхэг',45:'Манантай',48:'Манантай',51:'Шиврээ',53:'Шиврээ',55:'Шиврээ бороо',56:'Хүйтэн шиврээ',57:'Хүйтэн шиврээ',61:'Бага зэргийн бороо',63:'Бороо',65:'Аадар бороо',66:'Хүйтэн бороо',67:'Хүйтэн бороо',71:'Бага зэргийн цас',73:'Цас орж байна',75:'Их цас',77:'Цасан ширхэг',80:'Аадар',81:'Аадар',82:'Хүчтэй аадар',85:'Цас',86:'Их цас',95:'Аянга цахилгаантай',96:'Мөндөртэй аадар',99:'Хүчтэй аадар'};
- const timeOnly=s=>{if(!s)return'--:--';const d=new Date(s);return new Intl.DateTimeFormat('mn-MN',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Ulaanbaatar'}).format(d);};
  async function loadWeather(){
    const card=document.getElementById('univat-weather');
    try{
@@ -458,6 +457,8 @@ calculate();
      const response=await fetch(url);if(!response.ok)throw new Error('weather unavailable');
      const data=await response.json(),now=data.current,code=now.weather_code,day=now.is_day===1;
      card.classList.toggle('uw-night',!day);
+     const dayNight=document.getElementById('uw-daynight');dayNight.textContent=day?'☀️':'🌙';
+     const toggle=document.getElementById('univat-weather-toggle');toggle.classList.toggle('uw-night',!day);toggle.textContent=(day?'☀️':'🌙')+' Цаг агаар';
      document.getElementById('uw-temp').textContent=Math.round(now.temperature_2m)+'°';
      const weatherIcon=document.getElementById('uw-icon');weatherIcon.textContent=day?(icons[code]||['🌡️',''])[0]:'';weatherIcon.style.display=day?'':'none';
      document.getElementById('uw-detail').textContent=descriptions[code]||'Одоогийн цаг агаар';
@@ -465,6 +466,9 @@ calculate();
      card.title='Улаанбаатар хотын цаг агаар';
    }catch(e){document.getElementById('uw-detail').textContent='Цаг агаарын мэдээлэл түр боломжгүй';}
  }
+ const card=document.getElementById('univat-weather'),toggle=document.getElementById('univat-weather-toggle');
+ document.getElementById('uw-weather-close').addEventListener('click',()=>{card.classList.add('uw-hidden');toggle.classList.add('uw-visible')});
+ toggle.addEventListener('click',()=>{card.classList.remove('uw-hidden');toggle.classList.remove('uw-visible')});
  loadWeather();setInterval(loadWeather,15*60*1000);
 })();
 </script>
