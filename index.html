@@ -82,14 +82,14 @@ body:not(.calculator-started) #building-info,
 body:not(.calculator-started) #room-info,
 body:not(.calculator-started) #calculation-result{display:none!important}
 /* Keep weather tucked away until the visitor opens it */
-/* Supplementary information appears only after the user completes a calculation */
-body:not(.calculation-complete) #local-order-guide,
-body:not(.calculation-complete) #electric-cost-note,
-body:not(.calculation-complete) #timer-promo,
-body:not(.calculation-complete) #timer-guide,
-body:not(.calculation-complete) #faq,
-body:not(.calculation-complete) #advice,
-body:not(.calculation-complete) #sales-branches{display:none!important}
+/* Show supplementary information at the bottom as soon as meter type is selected */
+body:not(.calculator-started) #local-order-guide,
+body:not(.calculator-started) #electric-cost-note,
+body:not(.calculator-started) #timer-promo,
+body:not(.calculator-started) #timer-guide,
+body:not(.calculator-started) #faq,
+body:not(.calculator-started) #advice,
+body:not(.calculator-started) #sales-branches{display:none!important}
 /* Keep the full heating calculator visible on page load */
 .usage-toggle{display:block;width:100%;margin-top:9px;padding:9px 10px;border:1px solid #1769e0;border-radius:9px;background:#fff;color:#1769e0;font-weight:700;cursor:pointer}
 .usage-toggle:hover{background:#eef5ff}
