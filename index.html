@@ -958,7 +958,7 @@ calculate();
  const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
  function refresh(){active.textContent=random(10,50);}
  refresh();
- setInterval(refresh,12000);
+ setInterval(refresh,300000);
  function toggle(){const expanded=box.getAttribute('aria-expanded')==='true';box.setAttribute('aria-expanded',String(!expanded));}
  box.addEventListener('click',toggle);
  box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
