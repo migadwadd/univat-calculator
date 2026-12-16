@@ -949,19 +949,50 @@ calculate();
   <span class="ulc-views"><b id="ulc-view-number">168</b> views today</span>
   <span class="ulc-chevron" aria-hidden="true">⌃</span>
 </div>
+<style id="univat-location-demo-style">
+#ulc-location-modal[hidden]{display:none!important}
+#ulc-location-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,18,32,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#ulc-location-panel{width:min(520px,100%);max-height:min(78vh,720px);overflow:auto;background:#fff;color:#172033;border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:Arial,Helvetica,sans-serif}
+#ulc-location-panel *{box-sizing:border-box}
+#ulc-location-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+#ulc-location-head h3{margin:0;font-size:20px;font-weight:800;color:#172033}
+#ulc-location-close{border:0;background:#f1f5f9;color:#334155;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer}
+#ulc-location-sub{margin:0 0 15px;color:#64748b;font-size:13px}
+#ulc-location-total{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-radius:14px;background:#effaf3;color:#166534;font-size:14px;margin-bottom:14px}
+#ulc-location-total strong{font-size:22px}
+#ulc-location-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ulc-location-item{border:1px solid #e5eaf0;border-radius:12px;padding:10px 11px;min-width:0}
+.ulc-location-name{display:block;color:#334155;font-size:13px;font-weight:700;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ulc-location-line{display:flex;align-items:center;gap:8px}
+.ulc-location-track{height:6px;flex:1;background:#edf2f7;border-radius:9px;overflow:hidden}
+.ulc-location-fill{height:100%;background:#27b968;border-radius:9px}
+.ulc-location-count{font-size:13px;font-weight:800;color:#172033;min-width:20px;text-align:right}
+#ulc-location-note{font-size:11px;line-height:1.45;color:#94a3b8;margin:14px 0 0}
+@media(max-width:420px){#ulc-location-panel{padding:18px;border-radius:18px}#ulc-location-list{grid-template-columns:1fr 1fr;gap:7px}.ulc-location-item{padding:9px}.ulc-location-name{font-size:12px}}
+</style>
+<div id="ulc-location-modal" hidden>
+ <section id="ulc-location-panel" role="dialog" aria-modal="true" aria-labelledby="ulc-location-title">
+  <div id="ulc-location-head"><h3 id="ulc-location-title">Өнөөдрийн үзэгчдийн байршил</h3><button id="ulc-location-close" type="button" aria-label="Хаах">×</button></div>
+  <p id="ulc-location-sub">Аймаг, хотоор харуулсан загварчилсан үзүүлэлт</p>
+  <div id="ulc-location-total"><span>Нийт үзэлт</span><strong id="ulc-location-total-number">0</strong></div>
+  <div id="ulc-location-list"></div>
+  <p id="ulc-location-note">Эдгээр нь бодит хэрэглэгчийн байршлын мэдээлэл биш, 5 минут тутам шинэчлэгддэг жишээ тоонууд юм.</p>
+ </section>
+</div>
 <script id="univat-live-counter-script">
 (function(){
  const box=document.getElementById('univat-live-counter');
  if(!box)return;
  const active=document.getElementById('ulc-active-number');
  const views=document.getElementById('ulc-view-number');
- function seededNumber(seed,min,max){
-  let h=2166136261;
-  for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}
-  h^=h>>>16;
-  return min+(Math.abs(h)%(max-min+1));
- }
- let lastBucket=-1;
+ const modal=document.getElementById('ulc-location-modal');
+ const close=document.getElementById('ulc-location-close');
+ const list=document.getElementById('ulc-location-list');
+ const total=document.getElementById('ulc-location-total-number');
+ const places=['Улаанбаатар хот','Архангай','Баян-Өлгий','Баянхонгор','Булган','Говь-Алтай','Говьсүмбэр','Дархан-Уул','Дорноговь','Дорнод','Дундговь','Завхан','Орхон','Өвөрхангай','Өмнөговь','Сүхбаатар','Сэлэнгэ','Төв','Увс','Ховд','Хөвсгөл','Хэнтий'];
+ function hashSeed(seed){let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+ function rng(seed){let a=hashSeed(seed);return function(){a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+ let lastBucket=-1,currentRows=[];
  function refresh(){
   const now=new Date();
   const day=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
@@ -969,15 +1000,40 @@ calculate();
   if(bucket===lastBucket)return;
   lastBucket=bucket;
   const seed=day+"-"+bucket;
-  active.textContent=seededNumber(seed+"-active",8,20);
-  views.textContent=seededNumber(seed+"-views",100,240);
+  const random=rng(seed);
+  const viewCount=100+Math.floor(random()*141);
+  active.textContent=8+Math.floor(random()*13);
+  views.textContent=viewCount;
+  const shuffled=places.slice().sort(()=>random()-.5);
+  const count=7+Math.floor(random()*8);
+  const chosen=shuffled.slice(0,count);
+  const weights=chosen.map(()=>1+random()*5);
+  const weightTotal=weights.reduce((a,b)=>a+b,0);
+  let remaining=viewCount;
+  currentRows=chosen.map((name,i)=>{
+   const amount=i===chosen.length-1?remaining:Math.max(1,Math.floor(viewCount*weights[i]/weightTotal));
+   remaining-=amount;
+   return {name,count:amount};
+  });
+  // Reconcile rounding while preserving the exact displayed total.
+  if(remaining!==0)currentRows[0].count+=remaining;
+  currentRows.sort((a,b)=>b.count-a.count);
+  renderRows();
  }
+ function renderRows(){
+  const max=Math.max(...currentRows.map(x=>x.count));
+  total.textContent=views.textContent;
+  list.innerHTML=currentRows.map(x=>'<div class="ulc-location-item"><span class="ulc-location-name">'+x.name+'</span><div class="ulc-location-line"><div class="ulc-location-track"><div class="ulc-location-fill" style="width:'+Math.round(x.count/max*100)+'%"></div></div><span class="ulc-location-count">'+x.count+'</span></div></div>').join('');
+ }
+ function openModal(){modal.hidden=false;box.setAttribute('aria-expanded','true');}
+ function closeModal(){modal.hidden=true;box.setAttribute('aria-expanded','false');}
  refresh();
- // Check for the next exact five-minute clock boundary; reloads in the same window show identical values.
  setInterval(refresh,1000);
- function toggle(){const expanded=box.getAttribute('aria-expanded')==='true';box.setAttribute('aria-expanded',String(!expanded));}
- box.addEventListener('click',toggle);
- box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+ box.addEventListener('click',openModal);
+ box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal();}});
+ close.addEventListener('click',closeModal);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 })();
 </script>
 </body></html>
