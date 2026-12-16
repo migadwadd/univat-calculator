@@ -166,6 +166,10 @@ body.high-loss-mode .wrap > section:nth-of-type(n+3){display:none!important}
 #univat-weather .uw-credit{display:none}
 @media(max-width:600px){#univat-weather{right:10px;bottom:10px;width:205px;padding:10px 11px;border-radius:15px}#univat-weather .uw-temp{font-size:33px}#univat-weather .uw-icon{font-size:30px}#univat-weather-toggle{right:10px;bottom:10px}}
 @media(prefers-reduced-motion:reduce){.univat-snowflake{animation:none;display:none}}
+/* Цаг агаарын картыг үзэлтийн самбараас тусад нь, анхнаасаа харагдуулна */
+#univat-weather{right:18px!important;bottom:94px!important;z-index:10001!important}
+#univat-weather-toggle{right:18px!important;bottom:94px!important;z-index:10001!important}
+@media(max-width:600px){#univat-weather{right:10px!important;bottom:82px!important}#univat-weather-toggle{right:10px!important;bottom:82px!important}}
 </style>
 
 <style id="univat-pilo-premium-theme">
@@ -906,13 +910,13 @@ $('usage-toggle').addEventListener('click',()=>{
 calculate();
 </script>
 <div id="univat-snow-layer" aria-hidden="true"></div>
-<aside id="univat-weather" class="uw-hidden" aria-label="Улаанбаатар хотын одоогийн цаг агаар">
+<aside id="univat-weather" aria-label="Улаанбаатар хотын одоогийн цаг агаар">
   <div class="uw-top"><div class="uw-city">УЛААНБААТАР</div><div class="uw-top-right"><span class="uw-daynight" id="uw-daynight" aria-label="Өдөр эсвэл шөнө">☀️</span></div><button class="uw-close" id="uw-weather-close" type="button" aria-label="Цаг агаарын картыг хаах">×</button></div>
   <div class="uw-main"><div class="uw-temp" id="uw-temp">--°</div><span class="uw-icon" id="uw-icon">🌤️</span></div>
   <div class="uw-detail" id="uw-detail">Цаг агаар ачаалж байна…</div>
   <div class="uw-feels" id="uw-feels">Мэдрэгдэх температур: --°</div>
   </aside>
-<button id="univat-weather-toggle" class="uw-visible" type="button" aria-label="Цаг агаарыг харуулах">☀️ Цаг агаар</button>
+<button id="univat-weather-toggle" type="button" aria-label="Цаг агаарыг харуулах">☀️ Цаг агаар</button>
 <script id="univat-winter-script">
 (function(){
  const layer=document.getElementById('univat-snow-layer');
