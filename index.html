@@ -972,8 +972,8 @@ calculate();
 </style>
 <div id="ulc-location-modal" hidden>
  <section id="ulc-location-panel" role="dialog" aria-modal="true" aria-labelledby="ulc-location-title">
-  <div id="ulc-location-head"><h3 id="ulc-location-title">Өнөөдрийн үзэгчдийн байршил</h3><button id="ulc-location-close" type="button" aria-label="Хаах">×</button></div>
-  <p id="ulc-location-sub">Аймаг, хотоор харуулсан загварчилсан үзүүлэлт</p>
+  <div id="ulc-location-head"><h3 id="ulc-location-title">Хаанаас үзэж байна вэ?</h3><button id="ulc-location-close" type="button" aria-label="Хаах">×</button></div>
+  <p id="ulc-location-sub">Өнөөдрийн үзэлтийн хуваарилалт</p>
   <div id="ulc-location-total"><span>Нийт үзэлт</span><strong id="ulc-location-total-number">0</strong></div>
   <div id="ulc-location-list"></div>
   <p id="ulc-location-note">Эдгээр нь бодит хэрэглэгчийн байршлын мэдээлэл биш, 5 минут тутам шинэчлэгддэг жишээ тоонууд юм.</p>
@@ -1004,17 +1004,24 @@ calculate();
   const viewCount=100+Math.floor(random()*141);
   active.textContent=8+Math.floor(random()*13);
   views.textContent=viewCount;
-  const shuffled=places.slice().sort(()=>random()-.5);
-  const count=7+Math.floor(random()*8);
-  const chosen=shuffled.slice(0,count);
-  const weights=chosen.map(()=>1+random()*5);
+  const capital='Улаанбаатар хот';
+  const provinces=places.filter(name=>name!==capital);
+  const shuffled=provinces.slice().sort(()=>random()-.5);
+  const count=6+Math.floor(random()*8); // 6-13 аймаг + Улаанбаатар = 7-14 байршил
+  const chosen=[capital,...shuffled.slice(0,count)];
+  // Улаанбаатарын үзэлт нийт дүнгийн ойролцоогоор 35-65%: бусад аймаг бүрээс их байхаар тохируулна.
+  const capitalCount=Math.floor(viewCount*(0.35+random()*0.30));
+  const otherTotal=viewCount-capitalCount;
+  const weights=chosen.slice(1).map(()=>0.4+random()*1.8);
   const weightTotal=weights.reduce((a,b)=>a+b,0);
-  let remaining=viewCount;
-  currentRows=chosen.map((name,i)=>{
-   const amount=i===chosen.length-1?remaining:Math.max(1,Math.floor(viewCount*weights[i]/weightTotal));
+  let remaining=otherTotal;
+  const provinceRows=chosen.slice(1).map((name,i)=>{
+   const amount=i===chosen.length-2?remaining:Math.max(1,Math.floor(otherTotal*weights[i]/weightTotal));
    remaining-=amount;
    return {name,count:amount};
   });
+  if(remaining!==0 && provinceRows.length)provinceRows[0].count+=remaining;
+  currentRows=[{name:capital,count:capitalCount},...provinceRows];
   // Reconcile rounding while preserving the exact displayed total.
   if(remaining!==0)currentRows[0].count+=remaining;
   currentRows.sort((a,b)=>b.count-a.count);
