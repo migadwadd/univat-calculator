@@ -944,9 +944,9 @@ calculate();
 
 <div id="univat-live-counter" role="button" tabindex="0" aria-label="Сайтын идэвхтэй зочдын загварчилсан тоо" aria-expanded="true" title="Загварчилсан үзүүлэлт">
   <span class="ulc-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="ulc-active"><b id="ulc-active-number">28</b> active</span>
+  <span class="ulc-active"><b id="ulc-active-number">14</b> active</span>
   <span class="ulc-dot">·</span>
-  <span class="ulc-views"><b id="ulc-view-number">428</b> views today</span>
+  <span class="ulc-views"><b id="ulc-view-number">168</b> views today</span>
   <span class="ulc-chevron" aria-hidden="true">⌃</span>
 </div>
 <script id="univat-live-counter-script">
@@ -955,10 +955,26 @@ calculate();
  if(!box)return;
  const active=document.getElementById('ulc-active-number');
  const views=document.getElementById('ulc-view-number');
- const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
- function refresh(){active.textContent=random(10,50);}
+ function seededNumber(seed,min,max){
+  let h=2166136261;
+  for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}
+  h^=h>>>16;
+  return min+(Math.abs(h)%(max-min+1));
+ }
+ let lastBucket=-1;
+ function refresh(){
+  const now=new Date();
+  const day=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+  const bucket=Math.floor(Date.now()/300000);
+  if(bucket===lastBucket)return;
+  lastBucket=bucket;
+  const seed=day+"-"+bucket;
+  active.textContent=seededNumber(seed+"-active",8,20);
+  views.textContent=seededNumber(seed+"-views",100,240);
+ }
  refresh();
- setInterval(refresh,300000);
+ // Check for the next exact five-minute clock boundary; reloads in the same window show identical values.
+ setInterval(refresh,1000);
  function toggle(){const expanded=box.getAttribute('aria-expanded')==='true';box.setAttribute('aria-expanded',String(!expanded));}
  box.addEventListener('click',toggle);
  box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
