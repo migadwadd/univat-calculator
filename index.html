@@ -383,6 +383,188 @@ header h1:after{color:#080a0b!important}
 </tbody></table></div>
 <div class="warranty-note"><strong>✓ Үйлдвэрийн 3 жилийн баталгаа</strong><span>ЮНИВАТ халаагуур бүр үйлдвэрийн 3 жилийн баталгаатай.</span></div>
 </section>
+
+<style id="univat-solar-style">
+#solar-calculator{margin:18px 0 22px}
+#solar-calculator .solar-intro{color:#a2a9ad;font-size:14px;max-width:780px;margin:-5px 0 20px}
+#solar-calculator .solar-step{display:flex;align-items:center;gap:11px;margin:0 0 15px;color:#f4f6f7;font-size:clamp(17px,2.2vw,21px);font-weight:750}
+#solar-calculator .solar-stepno{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:rgba(183,245,42,.13);color:#b7f52a;font-size:13px}
+#solar-calculator .solar-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#solar-calculator .solar-choice{min-width:0;text-align:left;padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:#0b0f10;color:#f4f6f7;cursor:pointer}
+#solar-calculator .solar-choice[aria-pressed=true]{border:1.5px solid #b7f52a;background:rgba(183,245,42,.08);box-shadow:inset 0 0 0 1px rgba(183,245,42,.12)}
+#solar-calculator .solar-choice .solar-emoji{font-size:25px;display:block;margin-bottom:7px}
+#solar-calculator .solar-choice strong{display:block;font-size:16px;margin-bottom:4px}
+#solar-calculator .solar-choice small{display:block;color:#a2a9ad;font-size:12px;line-height:1.5}
+#solar-calculator .solar-pill{display:inline-block;margin-top:10px;padding:4px 8px;border-radius:20px;background:rgba(183,245,42,.12);color:#c8f76a;font-size:10px;font-weight:800}
+#solar-calculator .solar-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#solar-calculator .solar-field label{display:block;color:#e8ecee;font-size:13px;font-weight:700;margin-bottom:6px}
+#solar-calculator .solar-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#090c0d;color:#fff;font:inherit}
+#solar-calculator .solar-readout{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px 15px;border:1px solid rgba(183,245,42,.2);border-radius:12px;background:rgba(183,245,42,.06)}
+#solar-calculator .solar-readout strong{color:#b7f52a;font-size:20px}
+#solar-calculator .solar-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#solar-calculator .solar-metric{min-width:0;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#151a1c}
+#solar-calculator .solar-metric span{display:block;color:#a2a9ad;font-size:11px;line-height:1.4}
+#solar-calculator .solar-metric strong{display:block;margin:7px 0 4px;color:#b7f52a;font-size:clamp(19px,2.5vw,25px);line-height:1.2}
+#solar-calculator .solar-metric small{display:block;color:#9da6a9;font-size:10px;line-height:1.4}
+#solar-calculator .solar-note{margin-top:13px;padding:13px 14px;border:1px solid rgba(240,190,90,.25);border-radius:12px;background:rgba(240,190,90,.07);color:#e8d4a9;font-size:12px;line-height:1.6}
+#solar-calculator .solar-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#solar-calculator .solar-package{overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0b0f10}
+#solar-calculator .solar-package.selected{border-color:rgba(183,245,42,.65);box-shadow:inset 0 0 0 1px rgba(183,245,42,.12)}
+#solar-calculator .solar-package-head{padding:16px;background:linear-gradient(135deg,rgba(183,245,42,.09),rgba(255,255,255,.015))}
+#solar-calculator .solar-package-head small{color:#a2a9ad;font-size:10px;font-weight:800;letter-spacing:.08em}
+#solar-calculator .solar-package-head h3{margin:5px 0;color:#f4f6f7;font-size:18px}
+#solar-calculator .solar-package-head p{margin:0;color:#b7f52a;font-size:13px;font-weight:750}
+#solar-calculator .solar-package-body{padding:14px 16px}
+#solar-calculator .solar-package-body ul{margin:0 0 12px;padding-left:18px;color:#b9c1c3;font-size:12px}
+#solar-calculator .solar-package-body li{margin:5px 0}
+#solar-calculator .solar-package details{border-top:1px solid rgba(255,255,255,.09);padding-top:10px}
+#solar-calculator .solar-package summary{color:#b7f52a;font-size:12px;font-weight:750;cursor:pointer}
+#solar-calculator .solar-package details p{color:#aeb7b9;font-size:12px;line-height:1.6}
+#solar-calculator .solar-quote{display:inline-block;margin-top:10px;padding:9px 13px;border:1px solid rgba(183,245,42,.35);border-radius:999px;color:#b7f52a!important;font-size:12px;font-weight:750;text-decoration:none}
+#solar-calculator .solar-selected-label{display:none;margin-top:8px;color:#c8f76a;font-size:10px;font-weight:800}
+#solar-calculator .solar-package.selected .solar-selected-label{display:block}
+@media(max-width:760px){#solar-calculator .solar-choices,#solar-calculator .solar-packages{grid-template-columns:1fr}#solar-calculator .solar-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#solar-calculator .solar-fields{grid-template-columns:1fr}#solar-calculator .solar-choice{padding:14px}#solar-calculator .solar-metric{padding:12px}}
+body:not(.calculation-complete) #solar-calculator{display:none!important}
+</style>
+<section class="card" id="solar-calculator" aria-label="Нарны эрчим хүчний тооцоолуур">
+  <h2 class="st">6. Нарны эрчим хүчээр халаалтаа тооцоолъё</h2>
+  <p class="solar-intro">Таны 5-р хэсгийн халаалтын чадлыг автоматаар ашиглан нарны хавтан, инвертер болон батерейн багтаамжийг урьдчилан тооцоолно.</p>
+
+  <div class="solar-step"><span class="solar-stepno">1</span> Системийн төрлөө сонгоно уу</div>
+  <div class="solar-choices" role="group" aria-label="Нарны системийн төрөл">
+    <button class="solar-choice" type="button" data-solar-type="ongrid" aria-pressed="false">
+      <span class="solar-emoji">☀️</span><strong>ON-GRID</strong>
+      <small>Төвийн сүлжээтэй. Нарны цахилгааныг өдрийн хэрэглээнд ашиглана.</small>
+      <span class="solar-pill">Батерейгүй</span>
+    </button>
+    <button class="solar-choice" type="button" data-solar-type="hybrid" aria-pressed="true">
+      <span class="solar-emoji">🔋</span><strong>HYBRID</strong>
+      <small>Нар, батерей болон төвийн цахилгааныг хослуулна.</small>
+      <span class="solar-pill">Уян хатан шийдэл</span>
+    </button>
+    <button class="solar-choice" type="button" data-solar-type="offgrid" aria-pressed="false">
+      <span class="solar-emoji">🏡</span><strong>OFF-GRID</strong>
+      <small>Төвийн сүлжээнээс үл хамаарах бие даасан систем.</small>
+      <span class="solar-pill">Бие даасан</span>
+    </button>
+  </div>
+  <p class="hint" id="solar-type-hint" style="margin:10px 0 20px;color:#a2a9ad">HYBRID: батерейгаар нөөц цахилгаан хадгалж, шаардлагатай үед төвийн сүлжээнээс авна.</p>
+
+  <div class="solar-step"><span class="solar-stepno">2</span> Халаалтын хэрэглээ</div>
+  <div class="solar-readout"><span>5-р хэсгийн нийт халаалтын чадал</span><strong id="solar-heater-power">— кВт</strong></div>
+  <p class="hint" style="margin:7px 0 18px;color:#a2a9ad">Халаалтын чадлыг өмнөх тооцооллоос автоматаар авна. Өдөрт нарны системээр ажиллуулах хугацааг сонгоно уу.</p>
+
+  <div class="solar-step"><span class="solar-stepno">3</span> Ажиллах хугацаа ба батерейн нөөц</div>
+  <div class="solar-fields">
+    <div class="solar-field"><label for="solar-hours">Өдөрт нарны системээр ажиллуулах хугацаа</label>
+      <select id="solar-hours"><option value="8">8 цаг</option><option value="12">12 цаг</option><option value="24" selected>24 цаг</option></select>
+    </div>
+    <div class="solar-field"><label for="solar-sun-hours">Тооцоонд ашиглах нарны үр ашигтай цаг</label>
+      <select id="solar-sun-hours"><option value="2">2 цаг — болгоомжтой жишээ</option><option value="3" selected>3 цаг — жишиг</option><option value="4">4 цаг — жишиг</option><option value="5">5 цаг — жишиг</option></select>
+    </div>
+    <div class="solar-field" id="solar-battery-hours-wrap"><label for="solar-battery-hours">Батерейгаар ажиллуулах хугацаа</label>
+      <select id="solar-battery-hours"><option value="4">4 цаг</option><option value="6" selected>6 цаг</option><option value="8">8 цаг</option><option value="12">12 цаг</option></select>
+    </div>
+    <div class="solar-field"><label for="solar-panel-watt">Нарны хавтангийн нэгж чадал</label>
+      <select id="solar-panel-watt"><option value="450">450 Вт</option><option value="500">500 Вт</option><option value="550" selected>550 Вт</option><option value="600">600 Вт</option></select>
+    </div>
+  </div>
+
+  <div class="solar-step" style="margin-top:22px"><span class="solar-stepno">4</span> Таны системийн урьдчилсан тооцоо</div>
+  <div class="solar-metrics">
+    <div class="solar-metric"><span>Нарны хавтангийн нийт чадал</span><strong id="solar-pv">— кВт</strong><small id="solar-panel-count">Хавтангийн тоо —</small></div>
+    <div class="solar-metric"><span>Инвертерийн санал болгох чадал</span><strong id="solar-inverter">— кВт</strong><small>220В-ын ачаалалд урьдчилсан сонголт</small></div>
+    <div class="solar-metric"><span>Батерейн багтаамж</span><strong id="solar-battery">— кВт.ц</strong><small id="solar-battery-caption">Сонгосон нөөц хугацаагаар</small></div>
+    <div class="solar-metric"><span>Халаалтын хоногийн хэрэглээ</span><strong id="solar-daily">— кВт.ц</strong><small>Сонгосон горим, хугацаагаар</small></div>
+  </div>
+  <div class="solar-note" id="solar-caveat">Энэ бол урьдчилсан жишиг тооцоо. Өвлийн нарны бодит үйлдвэрлэл, цас, сүүдэр, хавтангийн налуу, бусад цахилгаан хэрэглээ болон төхөөрөмжийн үзүүлэлтээр инженер эцэслэн баталгаажуулна.</div>
+
+  <div class="solar-step" style="margin-top:24px"><span class="solar-stepno">5</span> Нарны системийн багцуудтай танилцах</div>
+  <p class="solar-intro">Багц бүрийн “Дэлгэрэнгүй” хэсгийг нээж төхөөрөмжийн бүтэц, ашиглах нөхцөлийг харна уу. Эцсийн үнийг төхөөрөмжийн бодит загвар, тоо ширхэгээр гаргана.</p>
+  <div class="solar-packages">
+    <article class="solar-package" data-solar-package="ongrid">
+      <div class="solar-package-head"><small>01 · ӨДРИЙН ХЭРЭГЛЭЭ</small><h3>ON-GRID багц</h3><p>Батерейгүй систем</p><div class="solar-selected-label">✓ Таны сонгосон төрөл</div></div>
+      <div class="solar-package-body"><ul><li>Нарны хавтан</li><li>Сүлжээний инвертер</li><li>Өдрийн хэрэглээг нарнаас хангах</li></ul>
+        <details><summary>Дэлгэрэнгүй үзэх</summary><p>Нарны хавтангийн үйлдвэрлэсэн цахилгааныг тухайн үедээ ашиглана. Нарны үйлдвэрлэл хүрэлцэхгүй үед төвийн сүлжээнээс хэрэглэнэ. Энгийн ON-GRID инвертер сүлжээ тасрахад аюулгүй байдлын үүднээс унтардаг тул нөөц тэжээл шаардлагатай бол тусгай backup шийдэл сонгоно.</p></details>
+        <a class="solar-quote" href="tel:94017414">Үнийн санал авах · 9401-7414</a>
+      </div>
+    </article>
+    <article class="solar-package selected" data-solar-package="hybrid">
+      <div class="solar-package-head"><small>02 · ХОСОЛСОН ШИЙДЭЛ</small><h3>HYBRID багц</h3><p>Нар + батерей + сүлжээ</p><div class="solar-selected-label">✓ Таны сонгосон төрөл</div></div>
+      <div class="solar-package-body"><ul><li>Нарны хавтан</li><li>Hybrid инвертер</li><li>Батерей (цахилгаан хуримтлуур)</li><li>Төвийн цахилгааны нөөц</li></ul>
+        <details><summary>Дэлгэрэнгүй үзэх</summary><p>Өдрийн нарны илүүдэл цахилгааныг батерейд хуримтлуулж, орой болон наргүй үед ашиглана. Батерейн багтаамжийг халаалтыг хэдэн цаг нөөцөөр ажиллуулах шаардлагаас хамааруулан сонгоно. Инвертер нь батерейтай нийцтэй, шаардлагатай үед нөөц гаралттай байх ёстой.</p></details>
+        <a class="solar-quote" href="tel:94017414">Үнийн санал авах · 9401-7414</a>
+      </div>
+    </article>
+    <article class="solar-package" data-solar-package="offgrid">
+      <div class="solar-package-head"><small>03 · БИЕ ДААСАН ХЭРЭГЛЭЭ</small><h3>OFF-GRID багц</h3><p>Төвийн сүлжээгүй систем</p><div class="solar-selected-label">✓ Таны сонгосон төрөл</div></div>
+      <div class="solar-package-body"><ul><li>Нарны хавтан</li><li>Off-grid инвертер</li><li>Том багтаамжийн батерей</li><li>Нөөц эх үүсвэрийн төлөвлөлт</li></ul>
+        <details><summary>Дэлгэрэнгүй үзэх</summary><p>Төвийн цахилгаангүй орчинд ашиглана. Хэдэн цаг эсвэл хэдэн өдөр бие даан ажиллах шаардлага, өвлийн нарны үйлдвэрлэл болон бүх цахилгаан хэрэглээг хамтад нь тооцож батерей, хавтангийн хэмжээг сонгоно. Өвлийн улиралд нэмэлт нөөц эх үүсвэр шаардагдаж болно.</p></details>
+        <a class="solar-quote" href="tel:94017414">Үнийн санал авах · 9401-7414</a>
+      </div>
+    </article>
+  </div>
+  <div class="solar-note">Үнэ: одоогоор баталгаагүй үнэ зохиомлоор харуулахгүй. Төхөөрөмжийн брэнд, загвар, тоо ширхэг, угсралтын зардлыг баталгаажуулсны дараа багц бүрийн нийт үнийг нэмнэ.</div>
+</section>
+<script id="univat-solar-calculator-script">
+(function(){
+ const root=document.getElementById('solar-calculator'); if(!root)return;
+ let solarType='hybrid';
+ const $=id=>document.getElementById(id);
+ const number=(id,def)=>{const v=Number($(id)?.value);return Number.isFinite(v)&&v>0?v:def};
+ const fmt=n=>new Intl.NumberFormat('mn-MN',{maximumFractionDigits:1}).format(n);
+ function heatingPower(){
+   const raw=$('total-power')?.textContent||'';
+   const n=parseFloat(raw.replace(',','.'));
+   return Number.isFinite(n)&&n>0?n:0;
+ }
+ function dutyRatio(){
+   const insulation=document.querySelector('input[name="insulation"]:checked')?.value||'medium';
+   return insulation==='low'?0.5:0.8;
+ }
+ function update(){
+   const p=heatingPower();
+   const hours=number('solar-hours',24);
+   const sun=number('solar-sun-hours',3);
+   const backup=number('solar-battery-hours',6);
+   const panelW=number('solar-panel-watt',550);
+   const duty=dutyRatio();
+   const daily=p*hours*duty;
+   const pv=daily/(sun*0.75);
+   const panels=Math.ceil(pv/(panelW/1000));
+   const inverter=Math.max(1,Math.ceil(p*1.25));
+   const battery=solarType==='ongrid'?0:(p*Math.min(backup,hours)*duty)/(0.8*0.9);
+   $('solar-heater-power').textContent=p?fmt(p)+' кВт':'Халаалтын тооцоо хийнэ үү';
+   $('solar-daily').textContent=p?fmt(daily)+' кВт.ц':'— кВт.ц';
+   $('solar-pv').textContent=p?fmt(pv)+' кВт':'— кВт';
+   $('solar-panel-count').textContent=p?panelW+' Вт хавтангаар '+panels+' ширхэг':'Хавтангийн тоо —';
+   $('solar-inverter').textContent=p?fmt(inverter)+' кВт+':'— кВт';
+   $('solar-battery').textContent=solarType==='ongrid'?'Шаардлагагүй':(p?fmt(battery)+' кВт.ц':'— кВт.ц');
+   $('solar-battery-caption').textContent=solarType==='ongrid'?'Батерейгүй систем':backup+' цагийн нөөцийн жишээ';
+   $('solar-battery-hours-wrap').style.display=solarType==='ongrid'?'none':'';
+   const hints={
+    ongrid:'ON-GRID: батерейгүй. Нарны үйлдвэрлэлийг өдрийн хэрэглээнд ашиглаж, хүрэлцэхгүй хэрэглээг төвийн сүлжээнээс авна.',
+    hybrid:'HYBRID: батерейгаар нөөц цахилгаан хадгалж, шаардлагатай үед төвийн сүлжээнээс авна.',
+    offgrid:'OFF-GRID: төвийн сүлжээгүй ажиллана. Батерейн нөөц болон өвлийн нэмэлт эх үүсвэрийг нарийвчлан төлөвлөнө.'
+   };
+   $('solar-type-hint').textContent=hints[solarType];
+   root.querySelectorAll('[data-solar-package]').forEach(card=>card.classList.toggle('selected',card.dataset.solarPackage===solarType));
+   $('solar-caveat').textContent='Урьдчилсан тооцооны нөхцөл: нарны үр ашигтай цаг '+sun+' цаг, системийн алдагдлыг тооцсон үр ашгийн коэффициент 75%, батерейн ашиглах цэнэгийн гүн 80%, инвертерийн үр ашиг 90% гэж үзэв. Халаалтын ажиллах/амрах горим '+Math.round(duty*100)+'%. Бодит өвлийн үйлдвэрлэл, цас, сүүдэр, налуу болон бусад хэрэглээгээр инженер эцэслэн баталгаажуулна.';
+ }
+ root.querySelectorAll('[data-solar-type]').forEach(btn=>btn.addEventListener('click',()=>{
+   solarType=btn.dataset.solarType;
+   root.querySelectorAll('[data-solar-type]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+   update();
+ }));
+ ['solar-hours','solar-sun-hours','solar-battery-hours','solar-panel-watt'].forEach(id=>$(id).addEventListener('change',update));
+ const calcButton=$('calc'); if(calcButton)calcButton.addEventListener('click',()=>setTimeout(update,0));
+ ['total-power'].forEach(id=>{const target=$(id);if(target&&window.MutationObserver)new MutationObserver(update).observe(target,{childList:true,subtree:true,characterData:true})});
+ document.querySelectorAll('input[name="insulation"]').forEach(x=>x.addEventListener('change',update));
+ update();
+})();
+</script>
+
 <section aria-label="Орон нутгаас захиалга өгөх заавар" class="info-section" id="local-order-guide">
 <details class="timer-disclosure">
 <summary class="timer-disclosure-button local-order-button">📦 Орон нутгаас захиалга өгөх заавар <span class="disclosure-hint">Захиалга, төлбөр, хүргэлтийн заавар</span></summary>
@@ -534,7 +716,7 @@ header h1:after{color:#080a0b!important}
 </div>
 </details>
 </section><section class="card" id="sales-branches">
-<h2 class="st">6. Улаанбаатар хот дахь борлуулалтын салбарууд</h2>
+<h2 class="st">7. Улаанбаатар хот дахь борлуулалтын салбарууд</h2>
 <div class="contact-grid">
 <div class="contact"><b>📍 Салбар 1</b>Гурвалжингийн гүүр, БИГ барилгын захын замын эсрэг тал<br/><a href="tel:94017414">☎ 9401-7414</a><br/><a class="map-link" href="https://maps.app.goo.gl/SYGK8uk4jH9ySzCZA" rel="noopener noreferrer" target="_blank">📍 Google Maps дээр харах</a></div>
 <div class="contact"><b>📍 Салбар 2</b>Зурагтын хуучин эцэс<br/><a href="tel:94112774">☎ 9411-2774</a><br/><a class="map-link" href="https://maps.app.goo.gl/RYjDHpXVyzUJaCfq7" rel="noopener noreferrer" target="_blank">📍 Google Maps дээр харах</a></div>
